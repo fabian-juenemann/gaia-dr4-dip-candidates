@@ -1,0 +1,298 @@
+{
+  "bundle_version": "v2_1_ultrafine_dr4",
+  "created_utc": "2026-12-02T22:42:35.989534+00:00",
+  "cut_config_hash": "9ea70b2091421683afded669",
+  "score_semantics": "uncalibrated_discriminant_ensemble_score_not_astrophysical_probability",
+  "w_cnn": 0.25,
+  "threshold_primary": 0.9904847497585081,
+  "threshold_strict": 0.9960510982958164,
+  "target_alert_rate": 0.0005,
+  "strict_alert_rate": 0.0002,
+  "feature_names": [
+    "z_joint",
+    "z_g_win",
+    "z_g_loo",
+    "z_bp_win",
+    "z_rp_win",
+    "amp_g_mean",
+    "amp_g_peak",
+    "amp_g_second",
+    "amp_bp_mean",
+    "amp_rp_mean",
+    "bp_to_g",
+    "rp_to_g",
+    "achrom_chi2",
+    "achrom_p_value",
+    "achrom_max_pairwise_z",
+    "achromatic_3band_flag",
+    "has_bp",
+    "has_rp",
+    "n_in_win",
+    "n_marked_transits",
+    "frac_in_win",
+    "log_dur_min",
+    "log_dur_max_feat",
+    "dur_max_bounded_flag",
+    "n_visits_gt1d",
+    "log_win_scale",
+    "in_win_consistency",
+    "loo_ratio",
+    "second_to_peak",
+    "matched_gauss_corr",
+    "matched_skew_corr",
+    "global_mad_g",
+    "global_mad_bp",
+    "global_mad_rp",
+    "global_skew_g",
+    "ls_max_power",
+    "phot_g_mean_mag",
+    "bp_rp",
+    "ruwe",
+    "cm_peak_abs",
+    "cm_mad_peak",
+    "sign_is_dip"
+  ],
+  "eligibility_config": {
+    "min_valid_g_transits": 15,
+    "min_time_baseline_days": 100.0,
+    "min_positive_flux": 1.0,
+    "max_rel_flux_err": 0.25,
+    "reject_variability_g_flag": true,
+    "reject_photometry_noisy_flag": false,
+    "min_g_transit_n_obs": 5,
+    "min_distinct_transit_ids": 15,
+    "min_g_mag": null,
+    "max_g_mag": null
+  },
+  "acceptance_config": {
+    "min_distinct_marked_transits": 2,
+    "min_marked_span_days": 0.02,
+    "min_marked_transit_z": 1.5,
+    "min_marked_transit_z3": 1.75,
+    "min_marked_frac_of_peak": 0.3,
+    "min_z_g_loo": 1.8,
+    "max_cm_peak_abs": 0.015,
+    "min_amp_g_mean": 0.0018,
+    "veto_spurious_signal": true,
+    "apply_tile_epoch_cluster_veto": true,
+    "cluster_window_days": 1.5,
+    "cluster_min_distinct_stars": 3,
+    "achrom_min_band_z": 2.0,
+    "achrom_chi2_p_min": 0.05,
+    "achrom_max_pairwise_z": 2.5,
+    "bracket_baseline_sigma_mult": 2.0,
+    "bracket_baseline_abs_floor": 0.003,
+    "bracket_max_frac_of_peak": 0.35
+  },
+  "common_mode_config": {
+    "bin_size_days": 0.05,
+    "coarse_bin_size_days": 0.25,
+    "max_interp_gap_days": 1.5,
+    "min_stars_per_bin": 8,
+    "quiet_mad_max": 0.025,
+    "sky_region_deg": 20.0,
+    "max_g_mag_for_template": 17.5
+  },
+  "common_mode_summary": {
+    "n_train_stars_input": 77598,
+    "n_quiet_train_contributors": 73516,
+    "n_regional_strata": 24,
+    "n_regional_bins_total": 21565,
+    "n_global_mag_bins": {
+      "G_ge_15": 4861,
+      "G_13_15": 4801,
+      "G_lt_13": 4375
+    },
+    "n_global_all_bins": 4886,
+    "coarse_bin_size_days": 0.25,
+    "max_interp_gap_days": 1.5,
+    "n_coarse_global_mag_bins": {
+      "G_ge_15": 2242,
+      "G_13_15": 2224,
+      "G_lt_13": 2071
+    },
+    "n_coarse_global_all_bins": 2252,
+    "coarse_mission_bin_occupancy": 0.2862,
+    "strict_train_only": true,
+    "strict_loo_self_exclusion": true
+  },
+  "split_config": {
+    "fractions": [
+      0.5,
+      0.15,
+      0.15,
+      0.2
+    ],
+    "guard_deg": 1.0,
+    "block_size_deg": 4.0,
+    "split_by": "tile",
+    "seed": 20261202
+  },
+  "split_manifest": {
+    "split_config": {
+      "fractions": [
+        0.5,
+        0.15,
+        0.15,
+        0.2
+      ],
+      "guard_deg": 1.0,
+      "block_size_deg": 4.0,
+      "split_by": "tile",
+      "seed": 20261202
+    },
+    "unit_kind": "tile_id",
+    "assignment_policy": "deterministic_sha256_bucket",
+    "rebalanced_empty_splits": false,
+    "effective_block_size_deg": 4.0,
+    "n_input_stars": 203984,
+    "n_assigned_stars": 182176,
+    "n_guard_excluded": 21808,
+    "min_cross_split_separation_deg": 1.256654,
+    "splits": {
+      "TRAIN": {
+        "n_stars": 77598,
+        "n_units": 4,
+        "units": [
+          "80203",
+          "8302",
+          "A232",
+          "B123"
+        ]
+      },
+      "VAL_SELECT": {
+        "n_stars": 11103,
+        "n_units": 1,
+        "units": [
+          "801103"
+        ]
+      },
+      "VAL_CAL": {
+        "n_stars": 36681,
+        "n_units": 2,
+        "units": [
+          "80102",
+          "B122"
+        ]
+      },
+      "HOLDOUT_TEST": {
+        "n_stars": 56794,
+        "n_units": 4,
+        "units": [
+          "80100",
+          "801010",
+          "8210",
+          "B121"
+        ]
+      }
+    }
+  },
+  "persisted_source_id_counts": {
+    "TRAIN": 77598,
+    "VAL_SELECT": 11103,
+    "VAL_CAL": 36681,
+    "HOLDOUT_TEST": 56794,
+    "GUARD_EXCLUDED": 21808
+  },
+  "korb_taxonomy_spec": {
+    "KORB_1_ULTRAFINE_DIP": {
+      "alias": "KORB_1_ULTRA_SUBTLE",
+      "sign": "dip",
+      "rule": "sign == 'dip' and 0.0018 <= amp_g_mean < 0.03",
+      "description": "Ultra-subtle 0.18%-3% mean G-band dippers (covers 0.4%-peak AMP_GRID injections whose measured window mean is 0.18%-0.39% as well as 0.4%-3% mean dips, aligned with AcceptanceConfig.min_amp_g_mean=0.0018). Gray-dust / achromatic dips additionally carry 'achromatic_3band' and 'gray_dust_achromatic_dip' tags."
+    },
+    "KORB_2_DEEP_DIP": {
+      "alias": "KORB_2_DEEP_DIP",
+      "sign": "dip",
+      "rule": "sign == 'dip' and amp_g_mean >= 0.03",
+      "description": "Deep >= 3% mean G-band dippers. Gray-dust / achromatic deep dips additionally carry 'achromatic_3band' and 'gray_dust_achromatic_dip' tags."
+    },
+    "KORB_3_ASYMMETRIC_DUST": {
+      "alias": "KORB_3_ASYMMETRIC_DUST",
+      "sign": "dip",
+      "rule": "sign == 'dip' and n_in_win >= 4 and n_marked_transits >= 4 and n_distinct_marked_tids >= 4 and matched_skew_corr >= 0.55 and matched_skew_corr > matched_gauss_corr and ls_max_power < 0.35",
+      "description": "Non-periodic steep-ingress / slow-egress asymmetric dust dippers resolved by >= 4 distinct marked transits."
+    },
+    "KORB_4_LONG_ECLIPSE_RING": {
+      "alias": "KORB_4_LONG_DURATION",
+      "sign": "dip",
+      "rule": "sign == 'dip' and dur_min_days >= 20.0 and n_visits_gt1d >= 2 and ls_max_power < 0.35",
+      "description": "Long-duration (>= 20 d) multi-visit non-periodic eclipses / exomoon-ring / long secular fading suspects."
+    },
+    "KORB_5_CHROMATIC_DIP": {
+      "alias": "KORB_5_CHROMATIC_DUST",
+      "sign": "dip",
+      "rule": "sign == 'dip' and chromatic_3band == True and n_bands == 3 (G + BP + RP all present)",
+      "description": "Statistically significant 3-band chromatic dips (strictly requires G, BP, and RP all present)."
+    },
+    "KORB_6_CLEAN_BRIGHTENING": {
+      "alias": "KORB_6_BRIGHTENING_OR_FLARE",
+      "sign": "brightening",
+      "rule": "sign == 'brightening' and ls_max_power < 0.35 and non-anti-correlated BP/RP",
+      "description": "Non-periodic clean brightenings / microlensing / flare candidates. Gray-dust dips remain in KORB_1..4 with explicit 'achromatic_3band' and 'gray_dust_achromatic_dip' tags."
+    }
+  },
+  "backend_info": {
+    "has_sklearn": true,
+    "has_torch": true,
+    "tabular": {
+      "backend": "sklearn_HistGradientBoostingClassifier",
+      "val_select_roc_auc": 0.93962,
+      "selected_hyperparams": {
+        "max_iter": 250,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 25,
+        "l2_regularization": 2.0
+      }
+    },
+    "waveform": {
+      "backend": "pytorch_MultiBandDipCNN",
+      "device": "cuda",
+      "cuda_available": true,
+      "epochs": 14,
+      "val_select_roc_auc": 0.92572
+    },
+    "val_select_w_cnn_grid_auc": {
+      "0.00": 0.93962,
+      "0.25": 0.94132,
+      "0.35": 0.94091,
+      "0.50": 0.93959
+    },
+    "val_select_best_w_cnn": 0.25,
+    "val_select_best_ensemble_auc": 0.94132,
+    "recalibration_meta": {
+      "recalibrated_from_cut_config_hash": "50c1b6d7b5116a85827bfc0f",
+      "recalibrated_from_threshold_primary": 0.5,
+      "recalibrated_from_threshold_strict": 0.7560685935119181,
+      "recalibration_fix": "astra_3line_pre_cluster_cap_zero_retraining",
+      "recalibrated_utc": "2026-12-02T22:42:35.989507+00:00",
+      "loo_arrays_retained_for_exact_train_parity": true,
+      "component_sizes_bytes": {
+        "bundle_version": 33,
+        "created_utc": 47,
+        "cut_config_hash": 39,
+        "eligibility_config": 319,
+        "acceptance_config": 636,
+        "common_mode_config": 267,
+        "split_config": 199,
+        "common_mode_model": 599911272,
+        "tabular_model": 954215,
+        "waveform_model": 144185,
+        "w_cnn": 21,
+        "threshold_primary": 21,
+        "threshold_strict": 21,
+        "target_alert_rate": 21,
+        "strict_alert_rate": 21,
+        "feature_names": 630,
+        "backend_info": 541,
+        "split_manifest": 649,
+        "train_source_ids": 776249,
+        "val_select_source_ids": 111077,
+        "val_cal_source_ids": 366943,
+        "holdout_source_ids": 568140,
+        "guard_excluded_source_ids": 218165
+      }
+    }
+  }
+}

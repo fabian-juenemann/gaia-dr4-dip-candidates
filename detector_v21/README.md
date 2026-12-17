@@ -1,0 +1,29 @@
+# Detector v2.1 (Calibrated Ensemble)
+
+Detector v2.1 is the frozen upstream ensemble (`v2_1_ultrafine_dr4`, `cut_config_hash: 9ea70b2091421683afded669`) combining a boosted tabular classifier (`w = 0.75`) with a 1D waveform CNN (`w = 0.25`) to produce the 41,722 v2.1 hits on the 46,337-star release run list. Its score is an uncalibrated discriminant ensemble score, not an astrophysical probability.
+
+## Files here
+
+- `v2_1_dr4_pipeline_calibrated.py`: Core ensemble inference and feature extraction pipeline.
+- `night_v21_worker.py`: Sharded cloud tile worker (uses `GAIA_GCS_BUCKET` / `GAIA_V21_CANARY_IDS` env vars).
+- `recalibrate_v21_frozen_weights.py`: Threshold recalibration helper (loads frozen weights without retraining).
+- `v2_dr4_bundle_manifest_calibrated.json`: Exact 42 feature names, thresholds, eligibility, and acceptance settings.
+- `v2_1_recal_holdout_metrics.json`: Recalibration holdout metrics (bucket-name redacted from the private staging URI to `your-gcs-bucket` and LF-normalized: 433,952 bytes vs. 433,972 bytes pre-redaction, so its SHA-256 differs from internal pre-redaction copies).
+- `v2_1_1tile_benchmark.json`: Single-tile throughput benchmark (41,482 eligible stars in 129.9 s on 24 workers; bucket-name redacted and LF-normalized: 839 bytes vs. 859 bytes pre-redaction).
+- `gaia_dipper/`: Minimal 7-module helper library (`__init__`, `config`, `detector`, `eligibility`, `metrics`, `splits`, `waves`) imported by `v2_1_dr4_pipeline_calibrated.py`.
+- `download_weights.py`: Downloads and SHA-256-verifies the frozen bundle.
+
+## Frozen weights (`603,055,585` bytes)
+
+Because `v2_dr4_frozen_bundle_calibrated.pkl` exceeds GitHub's 100 MB per-file limit, it is hosted outside Git as:
+
+1. A file inside the Zenodo v1.0.0 record (`https://doi.org/10.5281/zenodo.25324447`), and
+2. A release asset on GitHub release `v1.0.0` (`https://github.com/fabian-juenemann/gaia-dr4-dip-candidates/releases/tag/v1.0.0`).
+
+- **Expected SHA-256:** `343eca82e8bd58ab08d1c0dd9837d43d558429227bb41a3cf0e24bd33a446ff2`
+- **What "calibrated" means:** The filename suffix `_calibrated` refers to the 2026-12-02 alert-rate threshold recalibration without retraining (`recalibrate_v21_frozen_weights.py`), not to probability calibration and not to the Bin 3 artefact-test calibration. The ensemble score remains an uncalibrated discriminant.
+- **Runtime:** From the repository root, install `requirements-detector.txt` (`scikit-learn==1.6.1`, `torch==2.7.1+cpu`, Python 3.12; Linux and Windows only because `torch==2.7.1+cpu` does not ship a macOS wheel) in a dedicated virtual environment. Note: the 1D CNN was trained on CUDA (`backend_info.waveform.device = "cuda"`), and its saved state dict is stored as CPU NumPy arrays inside the bundle (`~144 KB`), while `common_mode_model` accounts for `599.9 MB` (`99.5%`) of the file.
+- **Security note:** The bundle is serialized with Python `pickle`. `FrozenV2Bundle.load()` itself does not check a SHA-256 digest before unpickling (and `verify_integrity()` runs after loading). Always download and verify with `python detector_v21/download_weights.py` and `python -I verify_release.py --verify-weights weights/v2_dr4_frozen_bundle_calibrated.pkl` from a clean working directory (the isolated flag `-I` avoids accidental module shadowing of `_loss.CyHalfBinomialLoss` or `gaia_dipper` during unpickling).
+- **Provenance & pickle audit:** Matches the exact `BUNDLE` path and `cut_config_hash: 9ea70b2091421683afded669` pinned in `cat1/detector_replay.py` that produced the `41,722` Detector v2.1 run-list hits (the remaining `4,615` run-list stars come from the `3,437` v1 delta + `1,162` campaign fixed-roster only + `16` outside campaign). A memo-aware `pickletools.genops` scan across all `378,939` opcodes (`0` unhandled) found `0` nested pickle or ZIP payloads (1 36,952-byte `BYTEARRAY8` begins with `0x8005` by chance inside an 8-byte-aligned `common_mode_model` array; note `common_mode_model` also retains binary `int64`/`float64` LOO arrays for the `73,516` quiet training contributors) and exactly `24` distinct `GLOBAL`/`STACK_GLOBAL` imports (`numpy`, `sklearn`, `_loss.CyHalfBinomialLoss`, `gaia_dipper.config.EligibilityConfig`, and `v2_1_dr4_pipeline_calibrated.*`; zero `os`, `sys`, `subprocess`, `builtins`, `eval`, or `torch` imports).
+- **Persisted split IDs & overlap:** For leak-free split replay, the bundle stores `203,984` unique public Gaia DR4 `source_id` integers across its split sets (`77,598` `TRAIN`, `11,103` `VAL_SELECT`, `36,681` `VAL_CAL`, `56,794` `HOLDOUT_TEST`, and `21,808` `GUARD_EXCLUDED` 1-degree spatial tile-boundary buffer stars; `v2_dr4_bundle_manifest_calibrated.json`), plus the overlapping `77,598` `train_source_ids_seen` and `73,516` `train_contributor_ids` (`203,984 + 77,598 + 73,516 = 355,098` total integer pickle entries, `203,984` unique). Unique overlap with the release tables: **`201`** of 46,337 run-list stars (`56` `TRAIN`, `41` `VAL_SELECT`, `29` `VAL_CAL`, `61` `HOLDOUT_TEST`, `14` `GUARD_EXCLUDED`; `310` total integer occurrences including `56` in `train_source_ids_seen` and `53` in `train_contributor_ids`), **`2`** of 714 Tier A stars (`1` `TRAIN`, `1` `VAL_CAL`), **`12`** of 1,914 reviewed stars (`3` `TRAIN`, `5` `VAL_SELECT`, `2` `VAL_CAL`, `1` `HOLDOUT_TEST`, `1` `GUARD_EXCLUDED`), and **`1`** of 575 shortlist stars (in `HOLDOUT_TEST`; `0` in `TRAIN`, `VAL_SELECT`, or `VAL_CAL`). It contains zero raw privacy hits (paths, emails, tokens, project IDs), zero ASCII 15-to-20-digit IDs, and zero candidate verdicts.
+- **Licence:** While the Python source code in this repository is licensed under **Apache-2.0**, the frozen weights file was trained on synthetic injections plus Gaia DR4 hard negatives and persists the public Gaia DR4 split IDs above, so it is released under **CC BY-NC 4.0** (consistent with ESA Gaia DR4's CC BY-NC 3.0 IGO non-commercial condition; see `../DATA_AND_WEIGHTS_LICENSE.md`).

@@ -1,0 +1,27 @@
+# Python 3.12 on Ubuntu 24.04. Install in a separate venv.
+# The injection replay manifest fixes the scikit-learn and CPU torch versions.
+--extra-index-url https://download.pytorch.org/whl/cpu
+scikit-learn==1.6.1
+torch==2.7.1+cpu
+# Replay environment choices within the production launcher bounds, not recovered historical versions.
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+pyarrow==20.0.0
+astropy==7.1.0
+matplotlib==3.10.3
+beautifulsoup4==4.13.4
+pyvo==1.6.1
+requests==2.34.2
+# technical: CRC32C checksum verifier used by cat1.fetch_esa_full.verify_object (version from /work/venv via requirements-cloud.txt); cannot change any detector number.
+google-crc32c==1.9.1
+# technical: GCS client imported lazily by cat1.fetch_bucket and cloud.atlas_job on the detector-venv closure (version from /work/venv); I/O transport only, cannot change any detector number.
+google-cloud-storage==3.17.2
+# technical: JSON loader imported lazily by cat1.extract_packets in the detector-venv closure (version from /work/venv); parser only, cannot change any detector number.
+orjson==3.10.18
+# technical: HEALPix helper imported lazily via cat1.egress archival adapters in the detector-venv closure (version from /work/venv); unused by detector replay, cannot change any detector number.
+astropy-healpix==2.0.1
+# technical: SPK ephemeris reader imported lazily via cat1.moving_objects in the detector-venv closure (version from /work/venv); unused by detector replay, cannot change any detector number.
+jplephem==2.24
+# technical: NAIF SPICE binding imported lazily via cat1.gaia_spice in the detector-venv closure (version from /work/venv, matches requirements-cloud.txt); unused by detector replay, cannot change any detector number.
+spiceypy==8.4.0

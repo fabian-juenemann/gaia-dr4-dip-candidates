@@ -1,0 +1,32 @@
+{
+  "tile_id": "110",
+  "parquet_mb": 155.7,
+  "n_eligible_stars": 41482,
+  "has_train_contributor": false,
+  "v21_max_workers": 24,
+  "dl_s": 0.928,
+  "load_s": 48.146,
+  "score_s": 80.652,
+  "write_s": 0.006,
+  "upload_s": 0.163,
+  "total_e2e_s": 129.911,
+  "score_only_stars_per_s": 514.33,
+  "load_plus_score_stars_per_s": 322.07,
+  "e2e_stars_per_s": 319.31,
+  "n_pre_cluster_accepted": 17,
+  "n_accepted_primary": 17,
+  "n_accepted_strict": 5,
+  "alerts_per_10k_primary": 4.098,
+  "uploaded": [
+    {
+      "uri": "gs://your-gcs-bucket/dr4_v2_ultrafine/run_02_calibrated/bench_110/detections_v21.json",
+      "size_bytes": 80344,
+      "md5_verified": true
+    },
+    {
+      "uri": "gs://your-gcs-bucket/dr4_v2_ultrafine/run_02_calibrated/bench_110/summary_v21.json",
+      "size_bytes": 3911,
+      "md5_verified": true
+    }
+  ]
+}

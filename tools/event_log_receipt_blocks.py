@@ -1,0 +1,288 @@
+"""Generate and byte-verify the DR4 Event Log verification receipts file.
+
+The entire checked receipts document (`docs/EVENT_LOG_RECEIPTS.md`) is produced
+by this writer directly from the raw receipt files in `research/`. Verification
+regenerates the exact expected UTF-8 LF bytes (no BOM, final LF newline) and
+compares raw bytes without any Markdown parsing. It also verifies that the
+companion human prose file (`docs/EVENT_LOG_DESIGN.md`) uses strict UTF-8 LF
+without BOM and contains none of the receipt key names emitted by this writer.
+
+    python -B tools/event_log_receipt_blocks.py --check
+    python -B tools/event_log_receipt_blocks.py --write
+"""
+
+from __future__ import annotations
+
+if __name__ == "__main__":
+    if not __package__:
+        import sys
+        from pathlib import Path
+
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from tools.event_log_receipt_blocks import main
+
+    raise SystemExit(main())
+
+import argparse
+import codecs
+from dataclasses import dataclass
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Derived directly from local Python 3.12.3 hashlib.sha256().hexdigest() (64 lowercase hex chars).
+SHA256_HEX_LEN = len(hashlib.sha256(b"").hexdigest())
+
+UTF8_BOM = codecs.BOM_UTF8
+EVENT_LOG_RECEIPTS_RELPATH = "docs/EVENT_LOG_RECEIPTS.md"
+EVENT_LOG_DESIGN_RELPATH = "docs/EVENT_LOG_DESIGN.md"
+
+
+@dataclass(frozen=True)
+class ReceiptSpec:
+    name: str
+    heading: str
+    receipt_relpath: str
+    value_header: str
+
+
+EVENT_LOG_RECEIPT_SPECS = (
+    ReceiptSpec(
+        name="historical_21ea317",
+        heading="Historical pinned run (21ea317)",
+        receipt_relpath="research/real_archive_verify_21ea317_20261207.txt",
+        value_header="Historical value",
+    ),
+    ReceiptSpec(
+        name="current_0625c60f",
+        heading="Current pinned run (0625c60f)",
+        receipt_relpath="research/el_verify_0625c60_20261207.txt",
+        value_header="Current value",
+    ),
+)
+
+
+def _unique_json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key in receipt: {key!r}")
+        result[key] = value
+    return result
+
+
+def _reject_nonfinite(token: str) -> None:
+    raise ValueError(f"Non-finite JSON constant in receipt: {token!r}")
+
+
+def validate_utf8_lf_bytes(raw: bytes, *, label: str) -> str:
+    """Require strict UTF-8 without BOM, LF-only line endings, and a final LF."""
+    if raw.startswith(UTF8_BOM):
+        raise ValueError(f"{label}: UTF-8 BOM is forbidden")
+    if b"\r\n" in raw:
+        raise ValueError(f"{label}: CRLF line endings are forbidden; expected LF")
+    if b"\r" in raw:
+        raise ValueError(f"{label}: CR byte is forbidden; expected LF")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"{label}: invalid UTF-8 bytes: {exc}") from exc
+    if not raw.endswith(b"\n"):
+        raise ValueError(f"{label}: missing final LF newline")
+    return text
+
+
+def parse_receipt_file(path: Path) -> tuple[str, dict[str, object]]:
+    """Read raw receipt bytes, return (sha256_hex, parsed RESULT JSON object)."""
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    text = validate_utf8_lf_bytes(raw, label=str(path))
+    result_lines = [line for line in text.split("\n") if line.startswith("RESULT ")]
+    if len(result_lines) != 1:
+        raise ValueError(f"{path}: expected exactly one RESULT line, found {len(result_lines)}")
+    payload = json.loads(
+        result_lines[0].removeprefix("RESULT "),
+        object_pairs_hook=_unique_json_object,
+        parse_constant=_reject_nonfinite,
+    )
+    if not isinstance(payload, dict) or not payload:
+        raise ValueError(f"{path}: RESULT payload must be a non-empty JSON object")
+    for key, value in payload.items():
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ValueError(f"{path}: non-finite value for {key!r}")
+    return digest, payload
+
+
+def _format_cell_text(text: str, label: str) -> str:
+    if any(bad in text for bad in ("\n", "\r", "|", "`", "\u2014")):
+        raise ValueError(f"Unsafe table cell token in {label}: {text!r}")
+    return text
+
+
+def render_receipts_document(
+    specs: tuple[ReceiptSpec, ...] = EVENT_LOG_RECEIPT_SPECS,
+    *,
+    root: Path = ROOT,
+    receipt_overrides: dict[str, tuple[str, dict[str, object]]] | None = None,
+) -> tuple[bytes, dict[str, dict[str, object]]]:
+    """Generate the complete Event Log receipts document as strict UTF-8 LF bytes."""
+    if not specs:
+        raise ValueError("Receipt spec list must not be empty")
+    seen_names: set[str] = set()
+    lines = [
+        "# DR4 Event Log verification receipts",
+        "",
+        "Generated by `python -B tools/event_log_receipt_blocks.py --write`. "
+        "Do not edit by hand; verified byte for byte by "
+        "`python -B tools/event_log_receipt_blocks.py --check`.",
+        "",
+        "Human design notes and provenance narrative live in "
+        "[EVENT_LOG_DESIGN.md](EVENT_LOG_DESIGN.md).",
+    ]
+    parsed_receipts: dict[str, dict[str, object]] = {}
+    for spec in specs:
+        if spec.name in seen_names:
+            raise ValueError(f"Duplicate receipt spec name: {spec.name!r}")
+        seen_names.add(spec.name)
+        override = None if receipt_overrides is None else receipt_overrides.get(spec.name)
+        if override is None:
+            digest, payload = parse_receipt_file(root / spec.receipt_relpath)
+        else:
+            digest, payload = override
+        if not re.fullmatch(rf"[0-9a-f]{{{SHA256_HEX_LEN}}}", digest):
+            raise ValueError(f"Invalid SHA-256 hex digest for {spec.name!r}: {digest!r}")
+        if not isinstance(payload, dict) or not payload:
+            raise ValueError(f"Receipt payload for {spec.name!r} must be a non-empty JSON object")
+        for key, value in payload.items():
+            if isinstance(value, float) and not math.isfinite(value):
+                raise ValueError(f"Non-finite value for {spec.name}.{key}")
+        heading = _format_cell_text(spec.heading, f"{spec.name} heading")
+        header = _format_cell_text(spec.value_header, f"{spec.name} header")
+        relpath = _format_cell_text(spec.receipt_relpath, f"{spec.name} path")
+        lines.extend(
+            [
+                "",
+                f"## {heading}",
+                "",
+                f"Source: [`{relpath}`](../{relpath}) (SHA-256: `{digest}`).",
+                "",
+                f"| Receipt field | {header} |",
+                "| --- | --- |",
+            ]
+        )
+        for key, value in payload.items():
+            field_text = _format_cell_text(str(key), f"{spec.name} key")
+            value_text = _format_cell_text(
+                json.dumps(value, allow_nan=False), f"{spec.name}.{key}"
+            )
+            lines.append(f"| `{field_text}` | {value_text} |")
+        parsed_receipts[spec.name] = payload
+    raw = ("\n".join(lines) + "\n").encode("utf-8")
+    validate_utf8_lf_bytes(raw, label="generated receipts document")
+    return raw, parsed_receipts
+
+
+def _first_byte_diff(actual: bytes, expected: bytes) -> tuple[int, int]:
+    limit = min(len(actual), len(expected))
+    diff_idx = next((i for i in range(limit) if actual[i] != expected[i]), limit)
+    line_no = actual[:diff_idx].count(b"\n") + 1
+    return diff_idx, line_no
+
+
+def emitted_receipt_keys(parsed_receipts: dict[str, dict[str, object]]) -> tuple[str, ...]:
+    """Return sorted unique exact key strings emitted across all parsed receipts."""
+    keys = {str(key) for payload in parsed_receipts.values() for key in payload}
+    return tuple(sorted(keys))
+
+
+def verify_receipts_bytes(
+    actual_bytes: bytes,
+    specs: tuple[ReceiptSpec, ...] = EVENT_LOG_RECEIPT_SPECS,
+    *,
+    root: Path = ROOT,
+    receipt_overrides: dict[str, tuple[str, dict[str, object]]] | None = None,
+    label: str = EVENT_LOG_RECEIPTS_RELPATH,
+) -> dict[str, dict[str, object]]:
+    """Regenerate the complete receipts document and compare exact UTF-8 LF bytes."""
+    validate_utf8_lf_bytes(actual_bytes, label=label)
+    expected_bytes, parsed_receipts = render_receipts_document(
+        specs, root=root, receipt_overrides=receipt_overrides
+    )
+    if actual_bytes != expected_bytes:
+        diff_idx, line_no = _first_byte_diff(actual_bytes, expected_bytes)
+        raise ValueError(
+            f"{label}: bytes differ from generated receipts document at byte {diff_idx} (line {line_no})"
+        )
+    return parsed_receipts
+
+
+def verify_prose_bytes_have_no_receipt_keys(
+    prose_bytes: bytes,
+    receipt_keys: tuple[str, ...],
+    *,
+    label: str = EVENT_LOG_DESIGN_RELPATH,
+) -> None:
+    """Reject BOM/CRLF/invalid UTF-8 and any emitted receipt key name in companion prose."""
+    if not receipt_keys:
+        raise ValueError(f"{label}: receipt key list must not be empty")
+    prose_text = validate_utf8_lf_bytes(prose_bytes, label=label)
+    found = [key for key in receipt_keys if key in prose_text]
+    if found:
+        raise ValueError(
+            f"{label}: forbidden receipt key name(s) found in companion prose: {found}"
+        )
+
+
+def _resolve_under_root(root: Path, raw_path: str) -> Path:
+    path = Path(raw_path)
+    return path if path.is_absolute() else root / path
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate or byte-verify the Event Log receipts Markdown document."
+    )
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Verify receipts file byte for byte.")
+    mode.add_argument("--write", action="store_true", help="Regenerate receipts file in place.")
+    parser.add_argument(
+        "--doc",
+        default=EVENT_LOG_RECEIPTS_RELPATH,
+        help="Target generated receipts Markdown document path.",
+    )
+    parser.add_argument(
+        "--prose-doc",
+        default=EVENT_LOG_DESIGN_RELPATH,
+        help="Companion human prose document checked for absence of receipt key names.",
+    )
+    parser.add_argument("--root", default=str(ROOT), help="Repository root containing receipt files.")
+    args = parser.parse_args(argv)
+
+    root = Path(args.root).resolve()
+    doc_path = _resolve_under_root(root, args.doc)
+    prose_path = _resolve_under_root(root, args.prose_doc)
+    try:
+        if args.write:
+            expected_bytes, _ = render_receipts_document(EVENT_LOG_RECEIPT_SPECS, root=root)
+            doc_path.parent.mkdir(parents=True, exist_ok=True)
+            doc_path.write_bytes(expected_bytes)
+            parsed = verify_receipts_bytes(
+                doc_path.read_bytes(), EVENT_LOG_RECEIPT_SPECS, root=root, label=str(doc_path)
+            )
+        else:
+            parsed = verify_receipts_bytes(
+                doc_path.read_bytes(), EVENT_LOG_RECEIPT_SPECS, root=root, label=str(doc_path)
+            )
+        verify_prose_bytes_have_no_receipt_keys(
+            prose_path.read_bytes(), emitted_receipt_keys(parsed), label=str(prose_path)
+        )
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    return 0
