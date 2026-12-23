@@ -1,0 +1,83 @@
+{
+ "star": "TEST-2",
+ "finding": "One single dimming of about 80 d, bluer light lost more, so dust is the most likely cause.",
+ "kind": "dust",
+ "extras": [],
+ "cause_first": {
+  "text": "a cloud of dust in front of the star",
+  "quote": "The most likely cause is a cloud of dust that passed in front of the star."
+ },
+ "cause_second": {
+  "text": "a disc around a companion",
+  "quote": "A disc around a companion that crosses the star is the best other explanation."
+ },
+ "weakest_point": {
+  "text": "short baseline, only one event",
+  "quote": "The weakest point is the short baseline"
+ },
+ "confidence": {
+  "level": "moderate",
+  "quote": "My confidence in dust is moderate"
+ },
+ "period_status": {
+  "level": "none",
+  "quote": ""
+ },
+ "next_step": {
+  "text": "watch for a second dimming",
+  "quote": "Next step: watch the star for a second dimming in the coming years."
+ },
+ "would_confirm": {
+  "text": "a second dimming of another shape",
+  "quote": "A second dimming of another shape would favour loose dust clouds."
+ },
+ "would_contradict": {
+  "text": "a second dimming of the same shape",
+  "quote": "A second dimming of the same shape would favour a companion with a disc."
+ },
+ "numbers": [
+  {
+   "name": "t0",
+   "value": "-2",
+   "unit": "d",
+   "how": "",
+   "quote": "The middle of the dimming lies at t = -2 +/- 3 d."
+  },
+  {
+   "name": "t0_err",
+   "value": "3",
+   "unit": "d",
+   "how": "",
+   "quote": "The middle of the dimming lies at t = -2 +/- 3 d."
+  },
+  {
+   "name": "duration",
+   "value": "80",
+   "unit": "d",
+   "how": "about",
+   "quote": "The whole event lasted about 80 d."
+  },
+  {
+   "name": "depth",
+   "value": "17.9",
+   "unit": "percent",
+   "how": "",
+   "quote": "Gaia lost 17.9 percent in G, but 22.0 percent in BP"
+  },
+  {
+   "name": "events",
+   "value": "1",
+   "unit": "",
+   "how": "",
+   "quote": "Only one event was seen."
+  }
+ ],
+ "surveys": [
+  "Gaia",
+  "ASAS-SN"
+ ],
+ "missing": [
+  "period",
+  "rise"
+ ]
+}

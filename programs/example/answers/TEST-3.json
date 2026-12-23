@@ -1,0 +1,83 @@
+{
+ "star": "TEST-3",
+ "finding": "A smooth wave of 11.42 d, stronger in blue light, most likely dark spots on a star that turns.",
+ "kind": "spots",
+ "extras": [],
+ "cause_first": {
+  "text": "dark spots on a turning star",
+  "quote": "The most likely cause is dark spots on a star that turns."
+ },
+ "cause_second": {
+  "text": "two stars that pull each other out of shape",
+  "quote": "Two stars that pull each other out of shape are the best other explanation."
+ },
+ "weakest_point": {
+  "text": "TESS cannot test it",
+  "quote": "The weakest point is that TESS cannot test it"
+ },
+ "confidence": {
+  "level": "high",
+  "quote": "I have high confidence in spots"
+ },
+ "period_status": {
+  "level": "confirmed",
+  "quote": "Gaia follows the wave with a period of 11.420 +/- 0.005 d. ASAS-SN shows the same rhythm."
+ },
+ "next_step": {
+  "text": "spectrum, look for magnetic activity",
+  "quote": "Next step: take a spectrum and look for signs of magnetic activity."
+ },
+ "would_confirm": {
+  "text": "strong calcium emission",
+  "quote": "Strong calcium emission would support spots."
+ },
+ "would_contradict": {
+  "text": "lines that shift strongly",
+  "quote": "Lines that shift by many kilometres per second would favour a close pair."
+ },
+ "numbers": [
+  {
+   "name": "period",
+   "value": "11.420",
+   "unit": "d",
+   "how": "",
+   "quote": "Gaia follows the wave with a period of 11.420 +/- 0.005 d."
+  },
+  {
+   "name": "period_err",
+   "value": "0.005",
+   "unit": "d",
+   "how": "",
+   "quote": "Gaia follows the wave with a period of 11.420 +/- 0.005 d."
+  },
+  {
+   "name": "t0",
+   "value": "-3.42",
+   "unit": "d",
+   "how": "",
+   "quote": "lies at t = -3.42 +/- 0.05 d"
+  },
+  {
+   "name": "t0_err",
+   "value": "0.05",
+   "unit": "d",
+   "how": "",
+   "quote": "lies at t = -3.42 +/- 0.05 d"
+  },
+  {
+   "name": "duration",
+   "value": "4",
+   "unit": "d",
+   "how": "about",
+   "quote": "The dark part of each turn lasts about 4 d."
+  }
+ ],
+ "surveys": [
+  "Gaia",
+  "ASAS-SN"
+ ],
+ "missing": [
+  "depth",
+  "rise"
+ ]
+}

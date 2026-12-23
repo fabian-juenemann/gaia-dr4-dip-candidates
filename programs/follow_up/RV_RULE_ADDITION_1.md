@@ -1,0 +1,7 @@
+# Addition 1 to the velocity rule: oval orbits, and the stars nobody has examined
+
+Written 2026-12-23T15:49Z, before either was calculated. Known: 454 stars change their velocity without a shown rhythm, 63 move in the rhythm with another timing. RV_RULE.md tests round orbits only.
+
+**1. Oval orbits.** For these 517 stars, with the period of the report (and twice of it) and its time of the dimming. The model is an orbit with a steady period on which one star stands in front of the other at the time of the dimming. The shape (0 to 0.8 in steps of 0.1) and the direction of the oval (24 steps) are tried on a grid, mean velocity and size are fitted. Chance: the measured velocities are shuffled over their times 20,000 times, and the best value of the whole grid counts each time. The result changes to **moves in the rhythm of the dimming, oval orbit** when the chance is at most 0.0001 and the size at least 5 times its error. Otherwise the first result stays. Needed are at least 12 used visits. Mass function for this case: 1.0361e-7 K³ P (1 - e²)^1.5. A round best shape is possible and is named as shape 0.
+
+**2. Stars that were not examined.** There is no report, so there is no time of a dimming. The same words are used with the first period of a list, if there is one: **moves in the rhythm of a listed period** (free phase, chance below 0.0001 as in RV_RULE.md). Without a period only: velocity changes, no change seen, two sets of lines, too few measurements. Nothing else follows from it, the groups of the guide stay as they are.

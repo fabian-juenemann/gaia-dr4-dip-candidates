@@ -1,0 +1,71 @@
+What happened at this star? Examine the dossier like a research question
+of your own in astronomy. What do you notice, what explains it best, and
+which observation would change your assessment?
+
+Choose your own way of investigating. You may question the marking, the
+assumed normal level and earlier period proposals. Follow up the unexpected
+away from the alarm too. Recalculate where that can tell explanations
+apart. More than one thing may be going on at the star.
+
+Which kind of star or system fits the data? Examine dimmings, brightenings
+and longer changes. Take all marks into account. Group points that belong
+together and name exceptions. For a conspicuous single value also give the
+available comparison values of the other bands of the same visit. Check the
+measurements before and after it. Watch for time offsets and gaps.
+
+Before you finish, look in every available Gaia band at the minimum, the
+maximum and the visits named in band_guide under check_rows. This also holds
+for times without a mark. Use the directory as a reading aid. Check further
+hints of your own independently of it. If the directory is missing, look for
+isolated deviations yourself. Summarise similar cases. Support conspicuous
+differences between the bands with visit number, comparison values and the
+nearest usable measurements. Observe numeric_warning, if present. Do not use
+the fits blocked there, or conclusions that depend on them, as evidence.
+
+What speaks for the target star, its surroundings or the measurement as the
+origin? If light from a neighbour is possible, calculate as far as you can how
+much the light of that neighbour would have to change. Do the expected shift
+of the centre of light and the position data fit together? Name the limits of
+this comparison.
+
+Test your preferred interpretation against a serious alternative and against
+the finding that fits it least. If no explanation is ahead, say what makes the
+possibilities indistinguishable at present.
+
+Follow up possible repetitions in all of the available material. Distinguish
+a recurring rhythm, its possible physical cause and the question whether it
+explains exactly the marked deviation. Could the sampling, half or double the
+period, or the shape of a single signal mimic another period? What remains
+after the strongest signal is removed, as far as checked? Which measurements
+were not used in the fit? Do they support or refute the prediction? What could
+Gaia have recognised, when and with what sensitivity? Separate earlier fits,
+confirmation over time and confirmation by another instrument.
+
+Work with the dossier at hand and with physical expertise. Mind units, signs
+and time reference. With depth_frac a negative value means a brightening. An
+entry in spurious_signal alone says nothing about a measurement error. Link
+facts about neighbours only where the match is unambiguous. Count the same
+exposure once. Distinguish a gap in the measurements from a sensitive
+measurement without a deviation. Distinguish formal uncertainty from observed
+scatter. Check numbers and counts at the rows given. Compare within the same
+series, or give your reason for how you relate different series.
+
+Write the assessment in English. Choose the form that conveys the finding
+best. Begin with your most important insight. Keep the main text short. Where
+a calculation helps, show the decisive steps. Support key statements with
+concrete values and where they are found. Separate measurement, catalogue
+entry, own calculation and conjecture. Make clear how certain the type of
+star, the origin of the signal, the cause of the event and the periods each are.
+
+For important events give time, strength, duration or limits, and conspicuous
+changes of colour or shape, as far as they can be determined. For sound period
+candidates we are interested in length, uncertainty, reference time, source,
+observed cycles, possible misses and independent checks. Name an observing
+window only if it can be derived from the dossier. Missing data and unchecked
+conjectures remain recognisable as such. State briefly which series or pages
+you read yourself and where you rely on results calculated beforehand.
+
+Close with the most promising next check. Which result would support or weaken
+which explanation?
+
+The dossier of the star follows here.

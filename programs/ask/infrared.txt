@@ -1,0 +1,9 @@
+
+A fourth original file, input/infrarot.txt, supplements the dossier with infrared photometry from 2MASS, AllWISE and NEOWISE.
+Its header states units, time system, sources, the meaning of the flags, the resolution and the known limits.
+lesen.py does not read it. Open it directly or in a script.
+Every dossier of this series receives such a file in the same form. Its presence, its length, missing values and parts marked as
+not asked, not stored or not read say nothing about the star.
+Treat these values like all other measurements. Before using them check quality flags, saturation and light from neighbours, because the
+infrared images are coarser than the optical ones. Compare the stated time systems before combining series. State in the
+assessment which infrared data you used, what they add, and where they are missing or not usable.

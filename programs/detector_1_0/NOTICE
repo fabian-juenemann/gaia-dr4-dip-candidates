@@ -1,0 +1,15 @@
+Gaia DR4 Dip Candidate Catalogue Pipeline (v1.0.0)
+Copyright 2026 Fabian Juenemann
+
+This software is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Derived Gaia DR4 data products, documentation tables, and frozen Detector v2.1
+model weights (trained on synthetic injections plus Gaia DR4 hard negatives)
+are NOT covered by Apache-2.0; they are licensed separately under
+CC BY-NC 4.0 (see DATA_AND_WEIGHTS_LICENSE.md) because ESA distributes Gaia DR4
+source data under CC BY-NC 3.0 IGO (https://creativecommons.org/licenses/by-nc/3.0/igo/).
+
+This work has made use of data from the European Space Agency (ESA) mission Gaia
+(https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and
+Analysis Consortium (DPAC). Full archive credits are in docs/METHODS.md.
+Dataset DOI: https://doi.org/10.5281/zenodo.25324447

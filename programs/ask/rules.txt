@@ -1,0 +1,9 @@
+
+The dossier follows in the original files in the folder input. Inspect all of kopf.txt
+and inspect the band guide. Every line in werte.txt is one measurement page numbered from zero.
+For an inclusive page range run (cd input && python3 -B lesen.py FIRST LAST).
+Read all rows directly in a script for large series. If no pages exist state this.
+Do not use a blocked series, tess_warning entry, numeric_warning fit or dependent results
+as evidence. Use the complete scientific dossier and your own local calculations only.
+No identity searches, network calls, other cases, system or account files. Keep the final
+assessment, all your explanations, plot labels and supporting notes in English.

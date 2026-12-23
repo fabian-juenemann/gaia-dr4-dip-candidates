@@ -1,0 +1,6 @@
+star,rv_result,rv_reason,rv_visits_used,rv_visits_all,rv_mean_km_s,rv_spread_km_s,rv_typical_error_km_s,rv_half_amplitude_km_s,rv_half_amplitude_error_km_s,rv_period_used_d,rv_chance,rv_mass_function_sun,rv_limit_km_s,rv_heavy_dark_companion,rv_no_data_reason
+1,moves in the rhythm of the dimming,half amplitude 35.4 km/s,34,36,15.267,31.491,1.6695,35.391,0.33196,4.1837,2.0879e-42,0.019215,,no,
+2,too few measurements,6 usable visits,6,8,-31.357,1.659,1.7495,,,,,,,,
+3,"moves in the rhythm of the dimming, oval orbit","half amplitude 27.8 km/s, shape 0.5",40,42,7.1739,10.655,1.533,27.841,0.53767,11.42,5e-05,0.016585,,no,
+4,no change seen,movement below about 3.9 km/s,28,30,47.846,1.3121,1.8425,,,,,,3.9363,,
+5,two sets of lines,12 visits show two stars,12,14,-7.1102,2.854,1.8745,,,,,,1.726,no,

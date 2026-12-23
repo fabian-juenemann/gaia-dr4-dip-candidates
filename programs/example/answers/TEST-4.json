@@ -1,0 +1,62 @@
+{
+ "star": "TEST-4",
+ "finding": "One single G value is too low while BP and RP are normal, very likely a faulty measurement.",
+ "kind": "measurement",
+ "extras": [],
+ "cause_first": {
+  "text": "a faulty measurement",
+  "quote": "The most likely cause is the measurement itself, not the star."
+ },
+ "cause_second": {
+  "text": "a dimming shorter than two hours",
+  "quote": "A dimming of less than two hours is the best other explanation"
+ },
+ "weakest_point": {
+  "text": "no other telescope at the same minute",
+  "quote": "The weakest point is that no other telescope looked at the same minute."
+ },
+ "confidence": {
+  "level": "very high",
+  "quote": "I have very high confidence in a faulty measurement."
+ },
+ "period_status": {
+  "level": "none",
+  "quote": ""
+ },
+ "next_step": {
+  "text": "read the single detector values",
+  "quote": "Next step: read the single detector values of this visit."
+ },
+ "would_confirm": {
+  "text": "one wild detector value",
+  "quote": "One wild detector value would confirm the fault."
+ },
+ "would_contradict": {
+  "text": "equal values of all detectors",
+  "quote": "Equal values of all detectors would speak for a real dimming."
+ },
+ "numbers": [
+  {
+   "name": "t0",
+   "value": "0.00",
+   "unit": "d",
+   "how": "",
+   "quote": "One single visit is marked, at t = 0.00 d."
+  },
+  {
+   "name": "depth",
+   "value": "21.0",
+   "unit": "percent",
+   "how": "",
+   "quote": "Gaia lost 21.0 percent in G, but BP and RP show no change"
+  }
+ ],
+ "surveys": [
+  "Gaia"
+ ],
+ "missing": [
+  "period",
+  "duration",
+  "rise"
+ ]
+}

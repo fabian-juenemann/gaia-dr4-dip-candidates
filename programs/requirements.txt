@@ -1,0 +1,13 @@
+# Tested with Python 3.11. Other versions can change last digits.
+numpy==1.26.4
+scipy==1.13.1
+astropy==6.1.7
+astropy-iers-data==0.2025.10.13.0.37.17
+pyerfa==2.0.1.5
+PyYAML==6.0.5
+packaging==24.2
+pandas==2.2.3
+python-dateutil==4.0.0
+pytz==2026.6
+tzdata==2026.6
+pyarrow==20.0.0

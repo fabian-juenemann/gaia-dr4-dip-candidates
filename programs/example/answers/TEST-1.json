@@ -1,0 +1,98 @@
+{
+ "star": "TEST-1",
+ "finding": "Two eclipses of different depth repeat every 4.1837 d, very likely two stars that eclipse each other.",
+ "kind": "eclipsing",
+ "extras": [],
+ "cause_first": {
+  "text": "two stars that eclipse each other",
+  "quote": "The most likely cause is an eclipsing pair with two eclipses of different depth."
+ },
+ "cause_second": {
+  "text": "a cooler star with large dark spots",
+  "quote": "A cooler star with large dark spots is the best other explanation"
+ },
+ "weakest_point": {
+  "text": "the masses are unknown",
+  "quote": "nothing here gives the masses of the two stars"
+ },
+ "confidence": {
+  "level": "very high",
+  "quote": "I am very confident that this is an eclipsing pair."
+ },
+ "period_status": {
+  "level": "confirmed",
+  "quote": "The period is secure, because four telescopes show it."
+ },
+ "next_step": {
+  "text": "spectra at two opposite phases",
+  "quote": "Next step: take spectra at two opposite phases of the orbit."
+ },
+ "would_confirm": {
+  "text": "two sets of lines that move against each other",
+  "quote": "Two sets of lines that move against each other would confirm the pair."
+ },
+ "would_contradict": {
+  "text": "lines that stand still",
+  "quote": "Lines that stand still would speak against it."
+ },
+ "numbers": [
+  {
+   "name": "period",
+   "value": "4.1837",
+   "unit": "d",
+   "how": "",
+   "quote": "The dimming repeats every 4.1837 +/- 0.0003 d."
+  },
+  {
+   "name": "period_err",
+   "value": "0.0003",
+   "unit": "d",
+   "how": "",
+   "quote": "The dimming repeats every 4.1837 +/- 0.0003 d."
+  },
+  {
+   "name": "interval",
+   "value": "2.0919",
+   "unit": "d",
+   "how": "",
+   "quote": "shallower eclipse follows, 2.0919 d after the marked one"
+  },
+  {
+   "name": "t0",
+   "value": "0.000",
+   "unit": "d",
+   "how": "",
+   "quote": "The centre of the marked eclipse lies at t = 0.000 +/- 0.010 d."
+  },
+  {
+   "name": "t0_err",
+   "value": "0.010",
+   "unit": "d",
+   "how": "",
+   "quote": "The centre of the marked eclipse lies at t = 0.000 +/- 0.010 d."
+  },
+  {
+   "name": "duration",
+   "value": "0.30",
+   "unit": "d",
+   "how": "total",
+   "quote": "One eclipse lasts 0.30 d in total."
+  },
+  {
+   "name": "depth",
+   "value": "24.2",
+   "unit": "percent",
+   "how": "",
+   "quote": "Gaia lost 24.2 percent of the light in G"
+  }
+ ],
+ "surveys": [
+  "Gaia",
+  "ASAS-SN",
+  "ZTF",
+  "TESS"
+ ],
+ "missing": [
+  "rise"
+ ]
+}

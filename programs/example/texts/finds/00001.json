@@ -1,0 +1,51 @@
+{
+ "star": 1,
+ "verdict": "leave out",
+ "verdict_reason": "The star is invented and the case is an ordinary one, the card only shows what a card looks like.",
+ "headline": "Two stars that take turns hiding each other",
+ "ten_seconds": "Every 4.18 days this star loses about a quarter of its light. Halfway between, it dims again, but less.",
+ "thirty_seconds": "This star is invented, so that the check has something to read. Its light drops by about 24 percent every 4.18 days and comes back within hours. Halfway between two deep dips lies a shallower one. That is the pattern of two stars that pass in front of each other in turn, so a pair is the probable cause. Four telescopes show the same rhythm. The invented velocities swing by 35 km/s to both sides in the same rhythm. How heavy each star is stays open.",
+ "why_exciting": "The next dimming can be calculated in advance, so anyone with a small telescope could check the claim. Good for practice.",
+ "what_speaks_against": "A cooler star with large dark spots could also dim again and again. Spots do not make two sharp dips, so this is the weaker explanation. The masses of the two stars are unknown.",
+ "numbers": [
+  {
+   "what": "time between two deep dips",
+   "said": "4.18",
+   "unit": "days",
+   "source": "Gaia, ASAS-SN, ZTF, TESS",
+   "quote": "The dimming repeats every 4.1837 +/- 0.0003 d."
+  },
+  {
+   "what": "light lost at the marked visit",
+   "said": "24",
+   "unit": "percent",
+   "source": "Gaia",
+   "quote": "Gaia lost 24.2 percent of the light in G"
+  },
+  {
+   "what": "length of one dip",
+   "said": "0.3",
+   "unit": "days",
+   "source": "report",
+   "quote": "One eclipse lasts 0.30 d in total."
+  }
+ ],
+ "follow_up": [
+  {
+   "what": "half of the swing in the velocity",
+   "said": "35",
+   "unit": "km/s",
+   "source": "invented velocities, make_test_follow_up.py"
+  }
+ ],
+ "picture": "Two bright balls that circle each other, one of them a little cooler. Size, colour and distance of the two are imagined and must be marked so.",
+ "objections_checked": [
+  {
+   "right": "partly",
+   "why": "The masses are missing, but the pattern of the dips does not need them."
+  }
+ ],
+ "next_look": "Spectra at two opposite points of the orbit would show whether two sets of lines move against each other.",
+ "headline_de": "Zwei Sterne verdecken sich im Wechsel",
+ "ten_seconds_de": "Alle 4,18 Tage verliert dieser Stern etwa ein Viertel seines Lichts. Dazwischen wird er noch einmal dunkler, aber weniger stark."
+}

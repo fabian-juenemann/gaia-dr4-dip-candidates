@@ -1,0 +1,81 @@
+{
+ "star": "TEST-5",
+ "finding": "A single value 0.63 percent too low, read as a possible shallow eclipse with a period of 6.30 d.",
+ "kind": "eclipsing",
+ "extras": [],
+ "cause_first": {
+  "text": "a small eclipse",
+  "quote": "The most likely cause is a small eclipse, but the evidence is thin."
+ },
+ "cause_second": {
+  "text": "a chance deviation",
+  "quote": "A chance deviation of a single value is the best other explanation."
+ },
+ "weakest_point": {
+  "text": "BP and RP do not dim",
+  "quote": "The weakest point is that BP and RP do not dim at the same visit."
+ },
+ "confidence": {
+  "level": "low",
+  "quote": "My confidence in an eclipse is low."
+ },
+ "period_status": {
+  "level": "possible",
+  "quote": "A period of 6.30 +/- 0.01 d is possible."
+ },
+ "next_step": {
+  "text": "recalculate the period independently",
+  "quote": "Next step: recalculate the period with an independent program."
+ },
+ "would_confirm": {
+  "text": "a dimming at the predicted times",
+  "quote": "A dimming at the predicted times would support the eclipse."
+ },
+ "would_contradict": {
+  "text": "no dimming there",
+  "quote": "No dimming there would favour a chance deviation."
+ },
+ "numbers": [
+  {
+   "name": "period",
+   "value": "6.30",
+   "unit": "d",
+   "how": "",
+   "quote": "A period of 6.30 +/- 0.01 d is possible."
+  },
+  {
+   "name": "period_err",
+   "value": "0.01",
+   "unit": "d",
+   "how": "",
+   "quote": "A period of 6.30 +/- 0.01 d is possible."
+  },
+  {
+   "name": "t0",
+   "value": "0.00",
+   "unit": "d",
+   "how": "",
+   "quote": "At the marked visit, t = 0.00 d"
+  },
+  {
+   "name": "duration",
+   "value": "0.30",
+   "unit": "d",
+   "how": "total",
+   "quote": "The dip would last 0.30 d in total."
+  },
+  {
+   "name": "depth",
+   "value": "0.63",
+   "unit": "percent",
+   "how": "",
+   "quote": "Gaia lost 0.63 percent in G."
+  }
+ ],
+ "surveys": [
+  "Gaia"
+ ],
+ "missing": [
+  "rise"
+ ]
+}
