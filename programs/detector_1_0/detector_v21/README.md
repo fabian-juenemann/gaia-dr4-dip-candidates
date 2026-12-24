@@ -17,7 +17,7 @@ Detector v2.1 is the frozen upstream ensemble (`v2_1_ultrafine_dr4`, `cut_config
 
 Because `v2_dr4_frozen_bundle_calibrated.pkl` exceeds GitHub's 100 MB per-file limit, it is hosted outside Git as:
 
-1. A file inside the Zenodo v1.0.0 record (`https://doi.org/10.5281/zenodo.25324447`), and
+1. A file inside the Zenodo v1.0.1 record (`https://doi.org/10.5281/zenodo.25384688`), and
 2. A release asset on GitHub release `v1.0.0` (`https://github.com/fabian-juenemann/gaia-dr4-dip-candidates/releases/tag/v1.0.0`).
 
 - **Expected SHA-256:** `343eca82e8bd58ab08d1c0dd9837d43d558429227bb41a3cf0e24bd33a446ff2`

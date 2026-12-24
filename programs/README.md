@@ -246,7 +246,7 @@ What this does not do: it marks strong deviations by a simple rule, not with our
 
 ## Version 1.0
 
-Version 1.0.0 stays available under its own tag and is not changed. Its detector chose the stars, so it belongs to version 2.0 too. An unchanged copy stands in [detector_1_0](detector_1_0/README.md). The other programs here do not need it.
+Version 1.0.0 stays available under its own tag and is not changed. Its detector chose the stars, so it belongs to version 2.0 too. A copy stands in [detector_1_0](detector_1_0/README.md). Only the download address of the trained model was corrected there. The other programs here do not need it.
 
 ## Licence
 

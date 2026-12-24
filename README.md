@@ -98,7 +98,7 @@ You can follow every step and use every program for stars of your own.
 
 | Step | Where to find it |
 | --- | --- |
-| Search for sudden changes: my detector, a neural network together with decision trees | `programs/detector_1_0/`. The trained model, 603 MB, is in [version 1.0](https://doi.org/10.5281/zenodo.25324447) |
+| Search for sudden changes: my detector, a neural network together with decision trees | `programs/detector_1_0/`. The trained model, 603 MB, is in [version 1.0.1](https://doi.org/10.5281/zenodo.25384688) |
 | Collect the measurements of a star | `programs/fetch/` and `programs/starfile/` |
 | The task for the AI model, word for word | `programs/ask/` |
 | Check the rhythm, the neighbours and the velocities, calculate the next dimming | `programs/recheck/` and `programs/follow_up/` |

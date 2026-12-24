@@ -8,7 +8,7 @@ The licences were set on 23 December 2026.
 | The invented stars, example reports and expected results | Apache License 2.0 | decided |
 | The result table and the reports, not in this folder | CC BY-NC 4.0, the same as for the data of version 1.0.0 | decided |
 | Texts written by AI models (reports, parts of the programs) | Published under the terms above. The README says that AI made them | decided |
-| The detector of version 1.0, folder `detector_1_0` | programs Apache License 2.0, its three JSON files CC BY-NC 4.0, as in version 1.0.0. See the table in `detector_1_0/DATA_AND_WEIGHTS_LICENSE.md` | unchanged |
+| The detector of version 1.0, folder `detector_1_0` | programs Apache License 2.0, its three JSON files CC BY-NC 4.0, as in version 1.0.0. See the table in `detector_1_0/DATA_AND_WEIGHTS_LICENSE.md` | unchanged, except for the download address of the trained model |
 
 No real measurement of a single star is in this folder. The programs use Python, NumPy, SciPy, Astropy, pandas and pyarrow. They are installed from their own sources and are not copied here.
 

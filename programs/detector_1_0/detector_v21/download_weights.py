@@ -9,7 +9,7 @@ FILENAME = "v2_dr4_frozen_bundle_calibrated.pkl"
 EXPECTED_BYTES = 603055585
 EXPECTED_SHA256 = "343eca82e8bd58ab08d1c0dd9837d43d558429227bb41a3cf0e24bd33a446ff2"
 SOURCES = {
-    "zenodo": "https://zenodo.org/records/25324447/files/" + FILENAME + "?download=1",
+    "zenodo": "https://zenodo.org/records/25384688/files/" + FILENAME + "?download=1",
     "github": "https://github.com/fabian-juenemann/gaia-dr4-dip-candidates/releases/download/v1.0.0/" + FILENAME,
 }
 
