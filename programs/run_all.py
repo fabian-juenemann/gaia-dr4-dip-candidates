@@ -18,7 +18,8 @@ STEPS = 34
 
 def run(title, *command):
     print(f"\n{title}", flush=True)
-    env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1"}
+    env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1",
+           "NPY_DISABLE_CPU_FEATURES": "AVX512F AVX512CD AVX512_KNL AVX512_KNM AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR"}      # else the last digit depends on the processor
     if subprocess.run([sys.executable, *map(str, command)], cwd=HERE, env=env).returncode:
         raise SystemExit(f"Stopped: {title}")
 
