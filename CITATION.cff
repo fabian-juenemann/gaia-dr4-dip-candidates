@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this list or these programs, please cite this release and credit ESA/Gaia/DPAC and the surveys named in DATA_SOURCES.md."
-title: "Gaia DR4 dip candidate catalogue, release v2.0.0"
-version: "2.0.0"
-date-released: "2026-12-23"
+title: "Gaia DR4 dip candidate catalogue, release v2.1.0"
+version: "2.1.0"
+date-released: "2026-12-25"
 license: Apache-2.0
 authors:
   - family-names: Juenemann
@@ -11,14 +11,14 @@ url: "https://github.com/fabian-juenemann/gaia-dr4-dip-candidates"
 repository-code: "https://github.com/fabian-juenemann/gaia-dr4-dip-candidates"
 references:
   - type: dataset
-    title: "Gaia DR4 dip candidate catalogue, release v2.0.0"
+    title: "Gaia DR4 dip candidate catalogue, release v2.1.0"
     authors:
       - family-names: Juenemann
         given-names: Fabian
     year: 2026
-    version: "2.0.0"
+    version: "2.1.0"
     license: CC-BY-NC-4.0
-    doi: "10.5281/zenodo.25581101"
+    doi: "10.5281/zenodo.25637048"
     identifiers:
       - type: doi
         value: "10.5281/zenodo.25324446"

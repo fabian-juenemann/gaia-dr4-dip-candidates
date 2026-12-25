@@ -29,7 +29,7 @@ ZTF, WISE, NEOWISE and 2MASS are kept by the archive IRSA, which asks for [a fix
 
 ## Sources of the follow-up checks
 
-On 23 December 2026 we also used these sources. We read whole public files and compared them ourselves, so we told nobody which stars we looked for. Their terms and credit texts were looked up on the pages of the owners on the same day.
+On 23 December 2026 we also used these sources. We read whole public files and compared them ourselves, so we told nobody which stars we looked for. Their terms and credit texts were looked up on the pages of the publishers on the same day.
 
 | Source and version | What we used | Address | Reference |
 | --- | --- | --- | --- |

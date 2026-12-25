@@ -36,8 +36,8 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 for _p in (
     SCRIPT_DIR,
-    Path("/opt/dr4/work/gaia-dr4-dipper/src"),
-    Path("/opt/dr4/work/gaia-dr4-dipper"),
+    Path("/opt/dr4/work/dip-detector/src"),
+    Path("/opt/dr4/work/dip-detector"),
     Path("/opt/dr4/work/scratch/dr4_ops"),
     Path("/opt/dr4/work/scratch/dr4_turbo"),
     Path("/content/repo/src"),

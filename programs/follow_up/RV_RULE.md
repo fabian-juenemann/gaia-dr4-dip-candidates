@@ -1,6 +1,6 @@
 # Velocities from Gaia DR4: what they say about each star
 
-Written by the coordinator, 2026-12-23T15:03Z, while the files were still loading and before any velocity of our stars was looked at. Known when writing: the names of the columns, and that three stars of a probe have 16, 45 and 33 rows.
+Written by the leading AI model, 2026-12-23T15:03Z, while the files were still loading and before any velocity of our stars was looked at. Known when writing: the names of the columns, and that three stars of a probe have 16, 45 and 33 rows.
 
 **Data.** Tables RvsEpochParametersSingle and RvsEpochParametersDouble of Gaia DR4. Used are visits that Gaia marks as valid and not as outlier, with a velocity and an error above zero. Period and time of the dimming come from the checked form. A period without a time is used for the free phase only.
 

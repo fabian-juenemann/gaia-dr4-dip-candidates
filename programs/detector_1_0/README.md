@@ -1,6 +1,6 @@
 # The detector of version 1.0
 
-**This program made the first choice of stars. It looked at the brightness curves of 67.5 million stars of Gaia DR4 and marked sudden changes. The list of 46,337 stars came from its hits and some older ones, and later the 18,585 stars of release 2.0.** It is part of version 2.0 too. The files here are unchanged copies from the tag `v1.0.0` of this repository, each at its old place below this folder. One thing was corrected on 24 December 2026: the download address of the trained model, in `detector_v21/download_weights.py` and `detector_v21/README.md`.
+**This program made the first choice of stars. It looked at the brightness curves of 67.5 million stars of Gaia DR4 and marked sudden changes. The list of 46,337 stars came from its hits and some older ones, and later the 18,585 stars of release 2.0.** It is part of version 2.0 too. The files here are unchanged copies from the tag `v1.0.0` of this repository, each at its old place below this folder. One thing was corrected on 24 December 2026: the download address of the trained model, in `detector_v21/download_weights.py` and `detector_v21/README.md`. For version 2.1 an old folder name was changed in the paths of four programs. These folders exist on no computer any more, so the programs do the same as before.
 
 ## Where to start
 

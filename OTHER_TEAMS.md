@@ -2,26 +2,67 @@
 
 The column `other_teams` of the table names public work of other people that holds the same star. We only took what that work says about the star. Being named here is not a judgement of the work, and a star that is named there is not automatically the same result as ours. Please cite the work itself when you use such a star. Names, titles and licences were read from Zenodo on 23 December 2026. The number counts the rows of our table that name the work.
 
+## Found on our own, reported earlier by others
+
+After version 2.0 was published I searched much deeper, on 24 and 25 December 2026. Programs opened 4,912 public works and compared them with all 46,337 stars, by Gaia number, by TESS number or by place in the sky. **1,340 of the 2,649 examined stars stood somewhere in the works of others before version 2.0: 551 with a finding of their own, 79 with an unsure hint, and 710 only in automatic lists that nobody has checked.** For 708 of them I learned this only from the later search.
+
+Where the rhythm fits, our result is an independent confirmation, not a first find. "Independent" means our own analysis, made without knowing the other report. It does not always mean other measurements, because many teams use the same public surveys. 344 of the 471 confirmations rest on the catalogue of J. Montes, which was made by programs.
+
+| How the rhythm of the earlier report compares with ours | Stars |
+| --- | ---: |
+| cannot be compared | 587 |
+| the rhythm fits a finding of others | 471 |
+| it fits only an automatic list that nobody checked | 140 |
+| the rhythm differs | 55 |
+| it fits, but the authors doubt their own result | 34 |
+| it fits an unsure hint | 31 |
+| it fits, but their entry names a star close by | 22 |
+
+**Whose reports came first.** These are the works that reported most of our examined stars before version 2.0. A star counts for the work that was public first.
+
+| Work | Our examined stars |
+| --- | ---: |
+| Kostov et al 2025, [The TESS Ten Thousand Catalog: 10,001 Uniformly Vetted and Validated Eclipsing Binary Stars Detected in Full-frame Image Data by Machine Learning and Analyzed by Citizen Scientists](https://doi.org/10.3847/1538-4365/ade2d8) | 598 |
+| Montes 2026, [The EMONT Catalog of 100,000 New Eclipsing Binaries (GOLD v1.1)](https://doi.org/10.5281/zenodo.24886983) | 218 |
+| IJspeert et al 2024, [Statistical view of orbital circularisation with 14 000 characterised TESS eclipsing binaries](https://doi.org/10.1051/0004-6361/202450507) | 143 |
+| Kochenin 2026, [gaia-dr4-anomalies](https://github.com/YourKey/gaia-dr4-anomalies) | 96 |
+| Healy et al 2022, [The data for "The ZTF Source Classification Project: III. A Catalog of Variable Sources"](https://doi.org/10.5281/zenodo.20057104) | 94 |
+| Wallner 2026, [A search of 164,119 long-period Gaia DR3 orbits for eclipses in ASAS-SN and ZTF light curves: catalogue, verdicts and code](https://doi.org/10.5281/zenodo.24985641) | 37 |
+| Yavuz 2026, [Planodia transit search: several TESS sectors](https://zenodo.org/search?q=Planodia) | 32 |
+| Mathur 2026, [A Deep Sun-like Dipper With Small Dust Grains, Already Dipping in the 1930s](https://doi.org/10.5281/zenodo.25107130) | 25 |
+| IJspeert et al 2021, [An all-sky sample of intermediate- to high-mass OBA-type eclipsing binaries observed by TESS](https://doi.org/10.1051/0004-6361/202141489) | 11 |
+| Lenhart 2026, [malca](https://github.com/calderlen/malca) | 10 |
+| Zhou 2025, [Variability Census of Legacy Catalogs: New Pulsating Variables and Eclipsing Binaries](https://doi.org/10.5281/zenodo.15492075) | 9 |
+| Snowstar38 2026, [eclipses-by-appointment](https://github.com/Snowstar38/eclipses-by-appointment) | 8 |
+
+The stars of Kostov et al. come from the unchecked candidates published with this paper, not from its 10,001 checked pairs.
+
+The file `earlier_reports.csv` has every star with the team, the first public day, what they said, their rhythm and the source in APA 7 style. If one of your stars is missing or described wrongly, please write to me. I will correct it.
+
+**One warning from a journal.** Kostov et al. 2026 ([AJ 171, 29](https://doi.org/10.3847/1538-3881/ae1b8a)) list 471 stars that look like four stars but probably are not, for example because a second rhythm comes from a neighbour. Nine of our 46,337 stars are in that table, among them the examined stars 113, 4094 and 6101. They carry this note now.
+
 ## Where I looked
 
-I wanted to know for every star whether somebody had described it before. This is what I compared, up to 23 December 2026:
+I wanted to know for every star whether somebody had described it before. This is what I compared, up to 25 December 2026:
 
 | Source | What was read | What is missing |
 | --- | --- | --- |
 | Star lists | the lists of variable stars, eclipsing pairs and planets in `DATA_SOURCES.md`, each with its version and date | newer entries, and lists that do not stand there |
-| GitHub | 835 public projects. I tried to read every project about Gaia DR4 that was changed in December 2026 | single files over 25 MB in the large projects, and projects that never mention Gaia DR4 |
-| Zenodo | 401 works with fitting words | very large files, and files that are not open |
-| arXiv | 394 papers about eclipses, multiple stars and dimmings | 944 were planned, the others did not load in time |
+| GitHub | 929 public projects about variable stars, eclipses, TESS or Gaia | projects that are not public, and some very large files |
+| Zenodo | 3,809 works | very large files, and files that are not open |
+| arXiv | the files of 174 works, and 943 papers about eclipses, multiple stars and dimmings | tables that stand only in a journal |
 
-The star databases SIMBAD and VizieR were not reachable that evening, so I could not ask them. A star was compared by its Gaia number or by its place in the sky, and then by its rhythm. A project that only copies Gaia's own table of orbits does not count as an earlier report.
+Programs opened these works and searched them for our stars. No person has read all of them. `works_compared.csv` lists every one with its source. A star was compared by its Gaia number, its TESS number or its place in the sky, and then by its rhythm.
 
-The 927 recommended stars were compared with the same projects. 159 stars left this group, because another project names them. Most of these projects only have the star in a list and explain nothing. In the guide each of these stars carries the name of the project.
+**Not compared yet.** These large lists were not compared with our stars, so an earlier report can stand there: the Catalina lists of Drake et al. ([2014](https://doi.org/10.1088/0067-0049/213/1/9), [2017](https://doi.org/10.1093/mnras/stx1085)), the ZTF list of [Ofek et al. 2020](https://doi.org/10.1093/mnras/staa2814), the infrared lists of [Petrosky et al. 2021](https://doi.org/10.1093/mnras/stab592) and [Paz et al. 2026](https://doi.org/10.3847/1538-4365/ae562f), the LAMOST and ZTF list of [Xu et al. 2022](https://doi.org/10.3847/1538-4365/ac3f2c), the collection of [Gavras et al. 2023](https://doi.org/10.1051/0004-6361/202244367) and the TESS list of [Gao et al. 2025](https://doi.org/10.3847/1538-4365/ad9dd6). A project that only copies Gaia's own table of orbits does not count as an earlier report.
+
+The recommended stars of version 2.0 were compared with the same projects. 159 stars had left this group before, because another project names them. Most of these projects only have the star in a list and explain nothing. In the guide each of these stars carries the name of the project.
 
 If a star is missing here that you know from somewhere else, please write to me: gaia@fabian-juenemann.com. I will name it.
 
 ## Published by professional teams
 
-Six of our 160 finds had been published before. The papers describe the same systems of three or four stars. We found them again from public data without knowing the papers, and our results agree. They are confirmations, not new finds.
+Six of the 160 finds of version 2.0 had been published before by professional teams, and version 2.0 already named them. They are no longer in our selection. The papers describe the same systems of three or four stars. We found them again from public data without knowing the papers, and our results agree. They are confirmations, not new finds.
 
 | Our star | Published in |
 | --- | --- |
@@ -31,7 +72,7 @@ Six of our 160 finds had been published before. The papers describe the same sys
 | 10534 | Borkovits et al. 2022, [Triply eclipsing triple stars in the northern TESS fields](https://arxiv.org/abs/2111.10074), public since November 2021. Three stars, with an outer round of 49.28 days |
 | 15182 | Zasche et al. 2025, MNRAS 539, 1015, [Three new 2+2 quadruple systems with changing inclination](https://arxiv.org/abs/2504.17298). The paper also explains why the eclipses of the second pair faded: its orbit is tilting |
 
-## Stars that others reported with the same rhythm
+## What version 2.0 already named
 
 On 23 December 2026 we compared our 2,649 examined stars once more with public work. **75 of them had been reported by other teams with the same rhythm as ours.** Some of these already stood in our table as known. The others now carry the name of the team too. Our result supports theirs, it is not the first report of the rhythm.
 
@@ -50,7 +91,9 @@ On 23 December 2026 we compared our 2,649 examined stars once more with public w
 
 Some stars stand in more than one work, so the numbers add up to more than 75. Which work names which star is in the column `other_teams`.
 
-## Who was first
+## Who was first, as of version 2.0
+
+This section stands as it was published. The newer days are in `earlier_reports.csv`: 1,321 of the 1,340 stars stood in a work of others before version 1.0 of 17 December 2026, and 19 between version 1.0 and version 2.0.
 
 Version 1.0 of this catalogue went public on 17 December 2026 at 16:51 UTC. It listed dimmings, not rhythms. So for the 75 stars above there are two questions: who showed the dimming first, and who named the rhythm first? The rhythm was always named first by the other team, because ours stand only in version 2.0. The column `first_listed` in `stars.csv` says what we know, and `first_listed_text` gives the names and days.
 

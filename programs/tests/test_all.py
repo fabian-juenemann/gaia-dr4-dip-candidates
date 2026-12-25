@@ -292,6 +292,28 @@ def test_selftests(work):
         assert r.returncode == 0, f"{name}: {r.stdout}{r.stderr}"
         print("   ", name, r.stdout.strip().splitlines()[-1])
 
+def test_earlier_reports(work):
+    """The day decides, a list does not make a star known, and a report of others never lifts a star."""
+    r = program("earlier_reports/first_reports.py", "--check", HERE / "earlier_reports/README.md", HERE / "README.md")
+    assert r.returncode != 0      # not a table
+    reports = work / "reports_of_others.csv"
+    assert program("earlier_reports/make_test_reports.py", reports).returncode == 0
+    r = program("earlier_reports/first_reports.py", reports, "example/expected/stars.csv", work / "first.csv")
+    assert r.returncode == 0, r.stderr
+    got = {x["star"]: x for x in run_all.table(work / "first.csv")}
+    assert [got[n]["earlier_report"] for n in "12345"] == ["yes", "yes", "no", "no", "yes"]
+    assert [got[n]["independent_confirmation"] for n in "125"] == ["yes", "rhythm not comparable", "yes"] and got["1"]["earlier_report_period_fits"] == "double or half"
+    sys.path.insert(0, str(HERE / "earlier_reports"))
+    import first_reports, new_letters
+    assert first_reports.fit([10.0], "10.09") == "same" and first_reports.fit([10.0], "10.11") == "other" and first_reports.fit([], "3") == "not comparable"
+    assert not first_reports.before({"day_utc": "2026-12-23 23:26"}) and first_reports.before({"day_utc": "2026-12-23 23:25"}) and first_reports.before({"day_utc": "2026-12-23"})
+    base = dict(star="1", who="X", work="w", day_utc="2026-12-20", period_d="2")
+    assert [new_letters.entry({**base, "kind": k, "what_they_said": s})[3:] for k, s in (("own finding", "new eclipsing pair"), ("unsure hint", "eclipse candidate"), ("own finding", "eclipsing pair 30 arcsec away"))] == [["ECL", "2", "no"], ["", "", "yes"], ["", "", "no"]]
+    old, new = (run_all.table(HERE / "example/expected" / n) for n in ("levels_2.csv", "letters_2_1.csv"))
+    assert all(int(b["level"]) >= int(a["level"]) for a, b in zip(old, new)) and len(new) == 5
+    r = program("finds/choose_finds.py", "--selftest")
+    assert r.returncode == 0 and "SELFTEST OK" in r.stdout, r.stderr
+
 def main():
     tests = [(k, f) for k, f in globals().items() if k.startswith("test_")]
     with tempfile.TemporaryDirectory() as t:

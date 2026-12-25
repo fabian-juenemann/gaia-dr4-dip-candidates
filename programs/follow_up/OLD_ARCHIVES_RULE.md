@@ -1,12 +1,12 @@
 # Old archives test: choice of stars and rule for a result
 
-Written on 23 December 2026 before the first position was sent. Permission: a written yes of the owner
+Written on 23 December 2026 before the first position was sent. Permission: a written yes of the publisher of this catalogue
 (ten stars, positions only). The question: did a star show an earlier change like the one Gaia saw,
 decades or years before Gaia started in July 2014?
 
 ## The ten stars
 
-Pool: twelve bright candidates with a large change, named by the coordinator from the 66 finds
+Pool: twelve bright candidates with a large change, named by the leading AI model from the 66 finds
 without a rhythm. Cut: the strongest neighbour within 45 arcsec may give at most 100 percent of the
 star's light, because old plates and small cameras blend such pairs. This removes 1812 (129.5 percent)
 and 3854 (100.2 percent). No archive value was known when the cut was made.

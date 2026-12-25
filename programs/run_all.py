@@ -13,8 +13,8 @@ HERE = Path(__file__).resolve().parent
 AFTER = "2027-01-01"      # the forecast starts here, fixed, so that the result does not depend on today
 COMPARED = "2026-12-22"   # state of the lists, here only an invented date
 N = 5
-RESULTS = ("stars_v2.csv", "levels.csv", "guide.csv", "correction.csv", "velocities.csv", "levels_2.csv", "stars.csv")      # beside the small table
-STEPS = 31
+RESULTS = ("stars_v2.csv", "levels.csv", "guide.csv", "correction.csv", "velocities.csv", "levels_2.csv", "stars.csv", "earlier.csv", "letters_2_1.csv")      # beside the small table
+STEPS = 34
 
 def run(title, *command):
     print(f"\n{title}", flush=True)
@@ -99,6 +99,9 @@ def main():
         "--levels-before", work / "levels.csv", "--levels", work / "levels_2.csv", "--neighbours", after / "neighbours_all.csv", "--clock", after / "clock.csv", "--velocities", work / "velocities.csv",
         "--spectra", after / "spectra.csv")
     (work / "stars.csv").write_bytes((work / "release/stars.csv").read_bytes())
+    run("32. Invent earlier reports of others", "earlier_reports/make_test_reports.py", work / "earlier_reports.csv")
+    run("33. Who was first?", "earlier_reports/first_reports.py", work / "earlier_reports.csv", work / "stars.csv", work / "earlier.csv")
+    run("34. Give letters and levels again with these reports", "earlier_reports/new_letters.py", work / "stars.csv", work / "earlier_reports.csv", big / "work", big / "forms", after / "neighbours_all.csv", work / "letters_2_1.csv")
     files = [{k: str(v) for k, v in r.items()} for r in star_files(stars)]
     rows = table(work / "table.csv")
     print("\n" + short(rows))

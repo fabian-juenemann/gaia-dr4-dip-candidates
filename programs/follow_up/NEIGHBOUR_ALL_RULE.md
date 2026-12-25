@@ -8,7 +8,7 @@ This rule was written **after** the coarse step 0 was known for all stars, and a
 - Step 0 of the table for 2,649 examined stars: 2,043 "cannot be excluded", 507 "no listed neighbour can do it", 82 "cannot be decided", 16 "this star", 1 "not possible". With G magnitudes: 586 "no listed neighbour can do it", 3 "cannot be decided".
 - The reasons of the first four stars of the table, and the reasons and classes of the 19 (star 34: a neighbour at 1.4 arcsec, star 38: one at 3.3 arcsec, star 266: one at 0.6 arcsec and two that are 36 and 81 times brighter than the star).
 - In the neighbour table all 4,502,553 rows have a G magnitude, 56,245 have no mean G flux.
-- That the wish of the coordinator is a finer answer for the 2,043 stars. The author therefore had a reason to be too generous, and the limits below carry extra safety factors for that.
+- That the wish of the leading AI model is a finer answer for the 2,043 stars. The author therefore had a reason to be too generous, and the limits below carry extra safety factors for that.
 
 Not known: any brightness change of a neighbour, any count of stars per class under this rule, and how the limits below divide the neighbours. No limit is changed after the first result. If one has to be, a new version with its own hash says why and gives the counts before and after.
 

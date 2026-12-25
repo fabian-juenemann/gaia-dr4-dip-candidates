@@ -1,6 +1,6 @@
 # Addition 3 to TABLE_RULES.md
 
-Written by the coordinator, 2026-12-23T12:33Z, after results were seen. The earlier rule files stay as they were hashed.
+Written by the leading AI model, 2026-12-23T12:33Z, after results were seen. The earlier rule files stay as they were hashed.
 
 **Brightenings are not recalculated.** The program recheck_dimming.py looks for dimmings only. Where the report gives a brightening and no depth, recalc_result says "not possible" with the reason "the report gives a brightening, our recalculation looks for dimmings only", whatever the program returned. Known before writing: 11 of 554 stars, among them both stars that stood at "not confirmed" (109 and 232). So the change takes away two bad verdicts. They were wrong questions, not wrong stars, and the stars do not get a better verdict, they get none.
 

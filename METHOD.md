@@ -30,7 +30,7 @@ Gemini 4 Neon read all 2,649 reports and copied the facts into a form. A program
 
 We tested this first with 100 reports Neon had not seen. Another AI model had written down the right answers before. Neon named the right cause in all 100 and made up no number. It also wrote the short plain sentences in the table.
 
-Then 178 reports with something unusual were read again line by line, also by AI. 160 became the finds, 18 were left out.
+Then 178 reports with something unusual were read again line by line, also by AI. 160 became the finds of version 2.0, 18 were left out. For version 2.1 the choice was made again and more strictly. Another 169 reports were read in full, and two more readers asked of every new story what speaks against it. A separate reader then gave each story an interest from 1 to 5, on a scale written before. Those with 4 or 5 were read once more against the reports, and two left because none or almost none of our own checks supports them. The 53 that remained are in `FINDS.md`. This is a preselection by us and by AI, not a judgement by astronomers.
 
 ## What programs calculated again
 
@@ -60,9 +60,23 @@ A rule gives each examined star a level from 1, well supported, to 5, no find or
 - At first 204 stars had level 1. Many others missed it only because the first neighbour check was coarse. After a full check it was 800.
 - For some neighbours Gaia gives only a listed brightness. We used it, taken twice as bright to be careful. We chose this after we had seen the first counts, and it lifts more stars. Without it, level 1 would hold 521 stars today.
 - Nine stars lost level 1, because their report called the rhythm only possible. So 791 were left.
-- The comparison with other teams on 23 December took 27 more stars out of level 1. Others had reported the same, or their lists raised a doubt. So 764 are left.
+- The comparison with other teams on 23 December took 27 more stars out of level 1. Others had reported the same, or their lists raised a doubt. So 764 were left in version 2.0.
+- The deeper search of 24 and 25 December took 223 more stars out of level 1, because others had reported them earlier. So 541 are left. No star got a better level. The rules stayed the same, only the list of known reports grew.
 
 A level speaks about the measurement, not about the cause.
+
+## The second search for earlier reports
+
+Version 2.0 compared our stars with star lists and about 1,600 public works. That was not enough. On 24 and 25 December 2026 programs opened 4,912 works on Zenodo, GitHub and arXiv, about 2.5 million files, and searched them for all 46,337 stars.
+
+1. **Finding the star.** By Gaia number, by TESS number or by place in the sky, at most 2 arcseconds apart.
+2. **Reading what the work says.** An own report of a dimming, an unsure hint, an automatic list nobody checked, a copy of a known list, or only the name. Only the first counts as a full report. Hints and unchecked lists are named, but they do not make a star known.
+3. **Finding the first public day.** For Zenodo the day of the version, for papers the day they went online, for GitHub the first day the star stands in the project.
+4. **Comparing the rhythm.** Same, half, double, a third or three times ours, different, or not comparable.
+5. **Applying the same rules again.** The rules for letters and levels are those of version 2.0. With the old list of reports they give back every published letter and level.
+6. **Checking twice.** A second program, written separately, calculated all numbers again.
+
+For these stars our result is an independent confirmation. The AI model worked without the name of the star and without the web. But its file held values from Gaia, and at 236 of the 698 stars with a fitting rhythm (115 of the 471 confirmed ones) Gaia lists that rhythm too. There the two results are not fully separate.
 
 ## What we improved on the way
 
@@ -78,7 +92,7 @@ A level speaks about the measurement, not about the cause.
 - **The first search looked for short changes.** Slow fading can be missing.
 - **Neighbour stars.** For 2,464 of the 2,649 stars no listed neighbour can cause the change. For about 770 the answer rests on a listed brightness. Stars that Gaia does not list were not checked.
 - **TESS data can hide long dimmings,** because slow changes are removed from them.
-- **"In no list" does not mean new.** On 23 December 2026 we compared the examined stars once more with star lists, public projects on GitHub, works on Zenodo and papers on arXiv, by Gaia number or by place in the sky. Nobody can read everything: very large files, papers that did not load in time and two star databases that were not reachable that evening are missing. `OTHER_TEAMS.md` says where we looked. For 1,094 of the 2,649 stars we found no earlier report. 741 of these are in none of the lists, 353 only in lists of candidates that nobody has checked.
+- **"No earlier report found" does not mean new.** We compared the stars with star lists and 4,912 public works. Nobody can read everything: very large files, files that are not open and tables that stand only in a journal can be missing. `OTHER_TEAMS.md` says where we looked. For 893 of the 2,649 stars we found no checked earlier report. 539 of these have no list entry and no finding or hint in another work, 354 only in lists or hints that nobody has checked.
 - **The guide is a hint where to look first,** no judgement about a star.
 
 Do you see a mistake? Please write to us, the address stands in the README.

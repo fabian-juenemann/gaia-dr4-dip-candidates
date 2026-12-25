@@ -1,4 +1,6 @@
-# Programs of release 2.0
+# Programs of version 2.1
+
+**New in version 2.1:** `earlier_reports/` shows how the reports of others changed letters and levels, and `finds/` how the finds were chosen. Everything else is as in release 2.0, so these pages still speak of release 2.0.
 
 **All stars of the release are candidates only. No astronomer has checked them.**
 
@@ -32,21 +34,21 @@ TEST-4  measurement   -                 not possible        -             -     
 TEST-5  eclipsing     6.3               undecided           6.304004      0.21           -
 
 ALL THE SAME: 5 star files and 5 table rows are identical to example/expected.
-RUN OK: 31 steps went through, and stars_v2.csv, levels.csv, guide.csv, correction.csv, velocities.csv, levels_2.csv and stars.csv are identical too.
+RUN OK: 34 steps went through, and stars_v2.csv, levels.csv, guide.csv, correction.csv, velocities.csv, levels_2.csv, stars.csv, earlier.csv and letters_2_1.csv are identical too.
 ```
 
 Times are in days, `depth percent` is the loss of light that our program found. A dash means there is no value. All results are in the new folder `work`. The small table is `work/table.csv`, the large one is `work/stars_v2.csv`, and `work/stars.csv` is the same table after the follow-up checks, with all columns of the release. To run it again, give another folder name: `python run_all.py work2`.
 
-The tests take about two minutes: `python tests/test_all.py`. The last line must be `TESTS OK 17 of 17`.
+The tests take about two minutes: `python tests/test_all.py`. The last line must be `TESTS OK 18 of 18`.
 
 ## Go on where we stopped
 
 Most stars of the release have not been examined by anyone. These steps take one of them from the list to a forecast. You need `stars.csv` and the star cards from the data of the release. We use star 123 as an example, put in your own number.
 
-**1. Choose a star.** In `stars.csv` the group `start here` holds the stars where a first look promises most. This prints them, the best first:
+**1. Choose a star.** In `stars.csv` of version 2.1 the group `start here` in the column `guide_group_2_1` holds the stars where a first look promises most. This prints them, the best first:
 
 ```
-python -c "import csv; [print(r['star'], r['guide_reason'], r['guide_first_step']) for r in sorted(csv.DictReader(open('stars.csv', encoding='utf-8')), key=lambda r: int(r['guide_rank'] or 0)) if r['guide_group'] == 'start here']"
+python -c "import csv; [print(r['star'], r['guide_reason'], r['guide_first_step']) for r in sorted(csv.DictReader(open('stars.csv', encoding='utf-8')), key=lambda r: int(r['guide_rank'] or 0)) if r['guide_group_2_1'] == 'start here']"
 ```
 
 **2. Take its star card.** A star card holds all measurements we had of the star. Each file `star_cards_...zip` holds 1,000 stars, `where_is_my_star.csv` names the right one:
@@ -145,9 +147,13 @@ This prepares the second question: a model copies the facts of a finished report
 
 About the guide: The rule was written before we noticed that 1,455 of these stars had a short look for version 1.0, so its title says nobody examined. The column `v1_reviewed` marks them.
 
-The rule files are unchanged copies, except `NOVELTY_RULE.md`, `TABLE_COLUMNS.md`, `FIND_TASK.md`, `NEIGHBOUR_ALL_RULE.md`, `NEIGHBOUR_ALL_CHECK.md` and `OLD_ARCHIVES_RULE.md`, where private links, names, paths and a note were taken out or a sentence was fitted to this folder. So the rules speak of files and folders of ours that are not here. "Neon" in them is short for Gemini 4 Neon, the second AI model, which read finished reports and filled the forms. "The coordinator" is the AI model that led the work. In the programs we took out private paths and the reading of our private store, and the number of stars is now an argument.
+The rule files are unchanged copies, except `NOVELTY_RULE.md`, `TABLE_COLUMNS.md`, `FIND_TASK.md`, `NEIGHBOUR_ALL_RULE.md`, `NEIGHBOUR_ALL_CHECK.md` and `OLD_ARCHIVES_RULE.md`, where private links, names, paths and a note were taken out or a sentence was fitted to this folder. So the rules speak of files and folders of ours that are not here. "Neon" in them is short for Gemini 4 Neon, the second AI model, which read finished reports and filled the forms. "The leading AI model" is the one that led the work, "the publisher" is the person who publishes this catalogue. For version 2.1 these two words were put into the rule files in the place of others, so their checksums differ from version 2.0. The rules themselves are the same. In the programs we took out private paths and the reading of our private store, and the number of stars is now an argument.
 
 For your own stars you need the files that [INPUT.md](INPUT.md) describes. `table/make_inputs.py` puts them together, and `run_all.py` shows every command in its order.
+
+## Earlier reports by others, new in version 2.1
+
+On 24 and 25 December 2026 we compared the stars with thousands of public works of other people. Many stars had been named before. `earlier_reports/first_reports.py` works out who was first, and `earlier_reports/new_letters.py` gives the letters and levels again. The rules of release 2.0 stay as they are, only their input grows. `run_all.py` does both for the five invented stars. See [earlier_reports/README.md](earlier_reports/README.md).
 
 ## The follow-up checks
 
@@ -228,6 +234,8 @@ What this does not do: it marks strong deviations by a simple rule, not with our
 | `correction/` | The correction of version 1.0, its rule and its check |
 | `follow_up/` | The checks of 23 December 2026 with their rules: neighbours, velocities, second look at the rhythm, public spectra, old archives |
 | `texts/` | Questions and checks for the plain sentences and the find cards, and the question about the timing |
+| `earlier_reports/` | New in version 2.1: who reported a star before us, and what that changes |
+| `finds/` | New in version 2.1: the rules for the finds and the program for the last choice |
 | `detector_1_0/` | The detector of version 1.0 with its own README |
 | `example/`, `tests/` | Example reports, example texts, expected results, tests |
 | `tools/scan.py` | Looks for private things before a publication. Use it on a fresh copy, because the results in `work` hold paths of your computer |

@@ -14,7 +14,7 @@ A level is given to every star examined one by one. The first line that fits dec
 
 **Reasons.** Doubt comes first, so level 5 and 4 are tested before 1. Level 1 is about the measurement, not about the cause. A star without a period can reach level 2 at most, because nothing can be predicted there. The magnitudes column of the neighbour check is used because a missing flux is no light source. E (not decided) can reach level 2 or 3, never 1. "Seen in one survey" is enough for level 2, because the word there is candidate.
 
-**Reading list for the highlights.** Taken in this order, the coordinator or a helper reads the full reports:
+**Reading list for the highlights.** Taken in this order, the leading AI model or a helper reads the full reports:
 
 1. All stars of level 1, 2 and 3 that carry something unusual in the form: kind dust, small body, outburst, other or gas disc, or at least one entry in extras.
 2. Neon gives each of them two marks from 0 to 10 from the form alone: how unusual for an astronomer, how good to tell to a layperson, each with one sentence. The marks choose what is read, nothing else. They do not appear in the release.

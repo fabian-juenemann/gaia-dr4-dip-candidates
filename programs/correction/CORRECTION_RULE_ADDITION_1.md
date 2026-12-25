@@ -1,6 +1,6 @@
 # Addition 1 to CORRECTION_RULE.md
 
-Decision of the coordinator, 23 December 2026. **Made after seeing a result. It only makes statements weaker.** The frozen rule (sha256 879be5d38d8d9386f5b2a4434a4f9d8078ad5cfe541458fceb4eb284a15bfaac, 11:37:29 UTC) stays unchanged as a file.
+Decision of the leading AI model, 23 December 2026. **Made after seeing a result. It only makes statements weaker.** The frozen rule (sha256 879be5d38d8d9386f5b2a4434a4f9d8078ad5cfe541458fceb4eb284a15bfaac, 11:37:29 UTC) stays unchanged as a file.
 
 ## Reason
 

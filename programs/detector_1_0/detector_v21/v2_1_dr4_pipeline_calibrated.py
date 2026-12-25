@@ -62,7 +62,7 @@ from scipy.stats import rankdata
 
 
 def _bootstrap_repo_src(repo_root_override: str | None = None) -> Path:
-    """Locate frozen v1 `gaia-dr4-dipper/src` READ-ONLY without modifying it."""
+    """Locate frozen v1 `dip-detector/src` READ-ONLY without modifying it."""
     candidates: list[Path] = []
     if repo_root_override:
         candidates.append(Path(repo_root_override))
@@ -81,7 +81,7 @@ def _bootstrap_repo_src(repo_root_override: str | None = None) -> Path:
             if str(src) not in sys.path:
                 sys.path.insert(0, str(src))
             return root
-    raise RuntimeError(f"Could not locate read-only gaia-dr4-dipper/src in: {candidates}")
+    raise RuntimeError(f"Could not locate read-only dip-detector/src in: {candidates}")
 
 
 REPO_ROOT = _bootstrap_repo_src(os.environ.get("GAIA_REPO_ROOT"))

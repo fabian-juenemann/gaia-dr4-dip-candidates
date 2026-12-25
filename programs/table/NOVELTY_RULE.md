@@ -23,7 +23,7 @@ Version 1.1 (tolerance of 1 percent added before first use), first written 2026-
 5. A weak list entry, for example a mere suspicion, does not make a star known. The answer names the entry.
 6. The comparison covers the lists and works we hold, on a stated date. It is repeated shortly before the upload.
 7. The answer says nothing about how sure the finding is. That is what the levels 1 to 5 of the work order are for.
-8. A program proposes the answer, Neon looks for contradictions, the coordinator reads every B among the highlights.
+8. A program proposes the answer, Neon looks for contradictions, the leading AI model reads every B among the highlights.
 
 Nowhere do we write "discovered". For A we write "no earlier report found", for B "possible new finding on a known star".
 

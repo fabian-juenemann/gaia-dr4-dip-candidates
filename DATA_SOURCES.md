@@ -12,10 +12,11 @@
 - **2MASS:** your colours still help to understand a star, long after your survey ended.
 - **LAMOST and GALAH:** you put your spectra and catalogues on the web for everyone, so we can tell others where a spectrum is already waiting.
 - **The authors of the lists below:** you did the careful work that lets us say what was already known.
+- **Everyone who put a work on Zenodo, GitHub or arXiv:** because you share your work openly, we can say now who saw a star before us.
 
 ## How to read the tables
 
-Every reference and credit page was looked up on 23 December 2026. A row without a mark was found at the publisher, in a DOI register or on the provider's own page. **Not verified** means that we could not open the page or could not settle the point. A "fixed text" is a sentence that the provider wants to see in publications. The fixed texts stand at the end of this page.
+Every reference and credit page was looked up on 23 December 2026, the works of the section "The search of 24 and 25 December 2026" on those two days. A row without a mark was found at the publisher, in a DOI register or on the provider's own page. **Not verified** means that we could not open the page or could not settle the point. A "fixed text" is a sentence that the provider wants to see in publications. The fixed texts stand at the end of this page.
 
 ## Measurements
 
@@ -83,6 +84,17 @@ For some stars the table names another team in the column `other_teams`. We only
 - Official Gaia tables of lens events: Wyrzykowski et al. 2023, A&A 674, A23, [doi](https://doi.org/10.1051/0004-6361/202243756), for DR3, and Wyrzykowski et al. 2026, A&A, [doi](https://doi.org/10.1051/0004-6361/202663049), for DR4. Which of the two we compared: **not verified**.
 - Papers on double, triple and quadruple stars, compared by place in the sky and by rhythm: Kostov et al. 2022, [97 Eclipsing Quadruple Star Candidates Discovered in TESS Full Frame Images](https://arxiv.org/abs/2202.05790), Zasche et al. 2022, A&A 664, A96, table [J/A+A/664/A96](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/664/A96), Kostov et al. 2024, [101 Eclipsing Quadruple Star Candidates Discovered in TESS Full Frame Images](https://arxiv.org/abs/2309.14200), Zasche et al. 2025, MNRAS 539, 1015, [Three new 2+2 quadruple systems with changing inclination](https://arxiv.org/abs/2504.17298), and Borkovits et al. 2022, [Triply eclipsing triple stars in the northern TESS fields](https://arxiv.org/abs/2111.10074). In all we read 394 papers on arXiv about eclipses, multiple stars and dimmings. The papers that name one of our finds stand in [Works of other teams](OTHER_TEAMS.md).
 - 93 works on Zenodo and the repositories on GitHub that the table names: [Works of other teams](OTHER_TEAMS.md), with names, links and licences.
+
+## The search of 24 and 25 December 2026
+
+For version 2.1 programs opened 4,912 public works of others (3,809 on Zenodo, 929 projects on GitHub, 174 on arXiv), then also the large ZTF data set of Healy et al., and compared them with all 46,337 candidates of version 1.0. No person has read all of them.
+
+- **`works_compared.csv`** names every one of them, together with the papers and catalogues of our earlier searches, 5,962 rows in all: source in APA 7 style, address, first public day, the version we opened, and what could not be read.
+- **`earlier_reports.csv`** says for each star who reported it, when, and what they said.
+- We took facts from these works, such as a star number, a rhythm and a day, and no texts, pictures or tables. Their licences are their own. Please cite the work itself when you use such a star, not only this catalogue.
+- Several of these works stand on the same public measurements as ours: Gaia, TESS, ASAS-SN and ZTF. So their agreement with us is a second analysis, not always a second measurement.
+- Number of a star in the TESS Input Catalog: Stassun et al. 2019, AJ 158, 138, [doi](https://doi.org/10.3847/1538-3881/ab3467).
+- Wide orbits of Gaia DR4, named in `known_before`, come from the orbit table of ESA, with the two Gaia papers above.
 
 ## Rights note for the ASAS-SN measurements
 

@@ -34,7 +34,7 @@ A star can have several reasons.
 | Brighter than G 12, not measured in the event | 5 | 1 |
 | No marked visit (star 1) | 1 | 1 |
 
-**The missing flux is the main brake.** Gaia does list a G magnitude for these neighbours. In the 768 stars the neighbour would have to be brighter than about G 11 (median) to matter, and in 99 percent of them the listed magnitude is at least 1.9 mag fainter than that limit. In 15 of the 768 one of them is closer than 5 arcsec. The rule does not use these magnitudes because they have no flux and no error behind them. Whether to accept them is a decision for the coordinator.
+**The missing flux is the main brake.** Gaia does list a G magnitude for these neighbours. In the 768 stars the neighbour would have to be brighter than about G 11 (median) to matter, and in 99 percent of them the listed magnitude is at least 1.9 mag fainter than that limit. In 15 of the 768 one of them is closer than 5 arcsec. The rule does not use these magnitudes because they have no flux and no error behind them. Whether to accept them is a decision for the leading AI model.
 
 ## The four hits: a common fault of the measurement is at least as likely
 
